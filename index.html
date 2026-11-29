@@ -2,7 +2,10 @@
 <html lang="ar" dir="rtl" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07080A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>SmartSoft للحلول البرمجية | MarketSoft & TakeAwaySoft</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,10 +40,24 @@
     </script>
 
     <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-padding-top: 84px;
+        }
+
         body {
             background-color: #07080A;
             color: #F8FAFC;
-            overflow-x: hidden;
+            overflow-x: clip;
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: rgba(245, 158, 11, 0.18);
+        }
+
+        button, a, input, select, textarea {
+            touch-action: manipulation;
         }
 
         .bg-tech-grid {
@@ -48,6 +65,12 @@
                 linear-gradient(to right, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(245, 158, 11, 0.045) 1px, transparent 1px);
             background-size: 48px 48px;
+        }
+
+        @media (max-width: 639px) {
+            .bg-tech-grid {
+                background-size: 32px 32px;
+            }
         }
 
         .module-card {
@@ -85,12 +108,19 @@
                 rgba(245, 158, 11, 0.01) 95deg,
                 transparent 110deg 360deg
             );
-            -webkit-mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
-            mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
+            -webkit-mask-image: radial-gradient(circle, transparent 0 54px, #000 55px 215px, transparent 216px);
+            mask-image: radial-gradient(circle, transparent 0 54px, #000 55px 215px, transparent 216px);
+        }
+
+        @media (min-width: 640px) {
+            .radar-sector {
+                -webkit-mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
+                mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
+            }
         }
 
         .orbital-node {
-            background: rgba(11, 12, 16, 0.92);
+            background: rgba(11, 12, 16, 0.94);
             border: 1px solid #242936;
             transition: all 0.25s ease;
         }
@@ -160,6 +190,7 @@
 
         ::-webkit-scrollbar {
             width: 8px;
+            height: 8px;
         }
 
         ::-webkit-scrollbar-track {
@@ -189,7 +220,7 @@
 
     <!-- 1. TOP MICRO STATUS BAR -->
     <div id="top" class="w-full bg-[#050608] border-b border-borderDark/80 text-[11px] sm:text-xs text-slate-400">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-between gap-2">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-medium text-slate-300 shrink-0">
                 <span data-i18n="founded">تأسست منذ 2003</span>
             </div>
@@ -206,13 +237,12 @@
     </div>
 
     <!-- 2. MAIN STICKY NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 w-full bg-obsidian/90 backdrop-blur-md border-b border-borderDark">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+    <header class="sticky top-0 z-40 w-full bg-obsidian/92 backdrop-blur-md border-b border-borderDark">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
 
-            <!-- Brand Logo -->
-            <a href="#heroOverview" class="flex items-center gap-3 group shrink-0">
-                <div class="inline-flex items-center gap-2.5 select-none transition-transform duration-300 group-hover:scale-[1.02]" dir="ltr">
-                    <svg viewBox="0 0 120 84" class="h-10 sm:h-11 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <a href="#heroOverview" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+                <div class="inline-flex items-center gap-2 sm:gap-2.5 select-none transition-transform duration-300 group-hover:scale-[1.02] min-w-0" dir="ltr">
+                    <svg viewBox="0 0 120 84" class="h-8 sm:h-10 lg:h-11 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="navSGrad" x1="12" y1="8" x2="72" y2="78" gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#FF7A00"/>
@@ -248,16 +278,15 @@
                         <line x1="86" y1="46" x2="82" y2="57" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="81" cy="59.5" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
                     </svg>
-                    <div class="flex flex-col">
-                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-l from-[#FF6A00] via-[#F97316] to-[#F59E0B] bg-clip-text text-transparent leading-none">
+                    <div class="flex flex-col min-w-0">
+                        <span class="font-heading font-extrabold text-sm sm:text-lg lg:text-xl tracking-tight bg-gradient-to-l from-[#FF6A00] via-[#F97316] to-[#F59E0B] bg-clip-text text-transparent leading-none truncate">
                             SmartSoft Inc.
                         </span>
-                        <span class="text-[10px] text-slate-400 font-medium mt-0.5" dir="rtl">للحلول البرمجية • منذ 2003</span>
+                        <span class="hidden sm:block text-[10px] text-slate-400 font-medium mt-0.5 truncate" dir="rtl">للحلول البرمجية • منذ 2003</span>
                     </div>
                 </div>
             </a>
 
-            <!-- Navigation Links -->
             <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
                 <a href="#heroOverview" class="text-white hover:text-amberGold transition-colors" data-i18n="navHome">الرئيسية</a>
                 <a href="#modules" class="hover:text-amberGold transition-colors" data-i18n="navServices">خدماتنا</a>
@@ -269,24 +298,23 @@
                 <a href="#contact" class="hover:text-amberGold transition-colors" data-i18n="navContact">تواصل معنا</a>
             </nav>
 
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                <button id="langToggleBtn" onclick="toggleLanguage()" class="h-10 px-3.5 rounded-lg border border-borderDark bg-charcoal hover:border-amberGold/50 text-xs font-mono font-semibold text-slate-200 transition-all cursor-pointer">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-lg border border-borderDark bg-charcoal hover:border-amberGold/50 text-xs font-mono font-semibold text-slate-200 transition-all cursor-pointer">
                     EN
                 </button>
 
-                <button onclick="openModal('loginModal')" class="h-10 px-4 rounded-lg border border-borderDark bg-charcoal hover:bg-charcoalHover hover:border-slate-600 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 transition-all cursor-pointer">
+                <button onclick="openModal('loginModal')" class="hidden sm:flex h-9 sm:h-10 px-3 sm:px-4 rounded-lg border border-borderDark bg-charcoal hover:bg-charcoalHover hover:border-slate-600 text-xs sm:text-sm font-medium text-slate-200 items-center gap-2 transition-all cursor-pointer">
                     <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                     </svg>
                     <span data-i18n="btnLogin">دخول</span>
                 </button>
 
-                <button onclick="openModal('projectModal')" class="h-10 px-4 sm:px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs sm:text-sm shadow-gold-sm transition-all cursor-pointer">
+                <button onclick="openModal('projectModal')" class="h-9 sm:h-10 px-3 sm:px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs sm:text-sm shadow-gold-sm transition-all cursor-pointer whitespace-nowrap">
                     <span data-i18n="btnStart">ابدأ مشروعك</span>
                 </button>
 
-                <button onclick="toggleMobileMenu()" class="xl:hidden h-10 w-10 rounded-lg border border-borderDark bg-charcoal flex items-center justify-center text-slate-200 hover:border-amberGold/50">
+                <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة" aria-expanded="false" class="xl:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-borderDark bg-charcoal flex items-center justify-center text-slate-200 hover:border-amberGold/50 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
@@ -294,29 +322,34 @@
             </div>
         </div>
 
-        <div id="mobileMenu" class="hidden xl:hidden bg-charcoal border-b border-borderDark px-6 py-4 space-y-3">
-            <div class="grid grid-cols-2 gap-3 text-sm font-medium text-slate-300">
-                <a href="#heroOverview" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">الرئيسية</a>
-                <a href="#modules" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">خدماتنا</a>
-                <a href="#workflow" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">طريقة العمل</a>
-                <a href="#products" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">منتجاتنا</a>
-                <a href="#about" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">من نحن</a>
-                <a href="#clients" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">عملاؤنا</a>
-                <a href="#support" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">الدعم الفني</a>
-                <a href="#contact" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amberGold">تواصل معنا</a>
+        <div id="mobileMenu" class="hidden xl:hidden bg-charcoal border-b border-borderDark px-4 sm:px-6 py-4 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                <a href="#heroOverview" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">الرئيسية</a>
+                <a href="#modules" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">خدماتنا</a>
+                <a href="#workflow" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">طريقة العمل</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">منتجاتنا</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">من نحن</a>
+                <a href="#clients" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">عملاؤنا</a>
+                <a href="#support" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">الدعم الفني</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">تواصل معنا</a>
+            </div>
+            <div class="sm:hidden pt-1">
+                <button type="button" onclick="toggleMobileMenu(); openModal('loginModal');" class="w-full h-10 rounded-lg border border-borderDark bg-obsidian text-xs font-bold text-slate-200 cursor-pointer">
+                    تسجيل الدخول إلى النظام
+                </button>
             </div>
         </div>
     </header>
 
     <!-- PAGE 1: FULL-WIDTH HERO & INTERACTIVE EMBLEM STAGE -->
-    <section id="heroOverview" class="relative bg-tech-grid border-b border-borderDark pt-8 pb-12 overflow-hidden">
+    <section id="heroOverview" class="relative bg-tech-grid border-b border-borderDark pt-6 sm:pt-8 pb-10 sm:pb-12 overflow-hidden">
         <div class="pointer-events-none absolute -top-24 left-1/4 w-[620px] h-[360px] bg-amberGold/10 blur-[150px] rounded-full"></div>
         <div class="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[240px] bg-[#EA3800]/5 blur-[130px] rounded-full"></div>
 
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 space-y-10">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
 
-            <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div class="flex flex-wrap items-center gap-2 text-slate-400">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-slate-400">
                     <a href="#heroOverview" class="hover:text-white transition-colors">الرئيسية</a>
                     <span class="text-slate-600">/</span>
                     <a href="#products" class="hover:text-white transition-colors">منتجاتنا</a>
@@ -324,42 +357,42 @@
                     <span class="text-amberGold font-semibold">منظومة SmartSoft • (MarketSoft &amp; TakeAwaySoft)</span>
                 </div>
 
-                <button
-                    type="button"
-                    onclick="downloadSmartSoftInstaller()"
-                    class="inline-flex items-center gap-1.5 text-amberGold hover:text-amberBright font-medium transition-colors cursor-pointer"
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="inline-flex items-center gap-1.5 text-amberGold hover:text-amberBright font-semibold transition-colors cursor-pointer self-start sm:self-auto"
                 >
                     <span>&lt; تحميل SmartSoft Installer مباشرة</span>
-                </button>
+                </a>
             </div>
 
             <!-- Full-Width Interactive SmartSoft Emblem Banner -->
-            <div id="smartsoftFullWidthStage" class="w-full rounded-2xl bg-charcoal/95 border border-amberGold/35 p-5 sm:p-7 space-y-5 shadow-gold-glow">
+            <div id="smartsoftFullWidthStage" class="w-full rounded-2xl bg-charcoal/95 border border-amberGold/35 p-4 sm:p-6 lg:p-7 space-y-5 shadow-gold-glow">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-borderDark pb-4">
                     <div>
-                        <div class="font-mono text-xs text-amberGold font-semibold">// الواجهة الرئيسية • رمز SMARTSOFT التفاعلي</div>
+                        <div class="font-mono text-[11px] sm:text-xs text-amberGold font-semibold">// الواجهة الرئيسية • رمز SMARTSOFT التفاعلي</div>
                         <h1 class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-white mt-1">
                             SmartSoft Core — نظام تشغيل الأعمال
                         </h1>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="pulseSmartsoftNetwork()" class="h-9 px-3.5 rounded-lg bg-amberGold/15 hover:bg-amberGold/25 border border-amberGold/45 text-xs font-extrabold text-amberGold cursor-pointer transition-colors">
+                        <button type="button" onclick="pulseSmartsoftNetwork()" class="h-9 px-3 sm:px-3.5 rounded-lg bg-amberGold/15 hover:bg-amberGold/25 border border-amberGold/45 text-xs font-extrabold text-amberGold cursor-pointer transition-colors">
                             ⚡ اختبار نبض الشبكة
                         </button>
-                        <button type="button" onclick="cycleEmblemPart()" class="h-9 px-3.5 rounded-lg bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-bold text-slate-200 cursor-pointer transition-colors">
+                        <button type="button" onclick="cycleEmblemPart()" class="h-9 px-3 sm:px-3.5 rounded-lg bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-bold text-slate-200 cursor-pointer transition-colors">
                             العنصر التالي ◀
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-                    <div class="xl:col-span-7 p-4 sm:p-6 rounded-xl bg-obsidian/95 border border-borderDark">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 items-center">
+                    <div class="xl:col-span-7 p-3 sm:p-6 rounded-xl bg-obsidian/95 border border-borderDark">
+                        <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-slate-400 mb-2">
                             <span>STATUS: <strong id="ssNetworkState" class="text-amberGold">CONNECTED • 12 MODULES</strong></span>
                             <span id="ssSelectedCode" class="text-amberGold font-bold">PART: RIBBON-CORE</span>
                         </div>
 
-                        <svg id="smartsoftInteractiveSvg" viewBox="0 0 440 255" class="w-full h-auto max-h-[360px] select-none mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg id="smartsoftInteractiveSvg" viewBox="0 0 440 255" class="w-full h-auto max-h-[340px] sm:max-h-[360px] select-none mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="ssAmberGrad" x1="115" y1="22" x2="255" y2="165" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#FBBF24"/>
@@ -421,23 +454,23 @@
                             <path d="M36 232C140 214 295 236 404 212C325 234 165 242 36 232Z" fill="url(#ssWaveGrad)"/>
                         </svg>
 
-                        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-slate-400">
                             <span>انقر على أي جزء في الشعار لمعاينة دوره</span>
                             <span id="ssPulseMetric" class="text-amberGold">LATENCY: 11ms • SYNC OK</span>
                         </div>
                     </div>
 
-                    <div class="xl:col-span-5 p-5 rounded-xl bg-obsidian/80 border border-borderDark space-y-4">
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" data-emblem-btn="ribbon" onclick="selectEmblemPart('ribbon')" class="px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer">الرمز الرئيسي</button>
-                            <button type="button" data-emblem-btn="bars" onclick="selectEmblemPart('bars')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer">التقارير</button>
-                            <button type="button" data-emblem-btn="hub" onclick="selectEmblemPart('hub')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer">الشبكة والفروع</button>
-                            <button type="button" data-emblem-btn="pixels" onclick="selectEmblemPart('pixels')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer">السحابة</button>
+                    <div class="xl:col-span-5 p-4 sm:p-5 rounded-xl bg-obsidian/80 border border-borderDark space-y-4">
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+                            <button type="button" data-emblem-btn="ribbon" onclick="selectEmblemPart('ribbon')" class="px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer text-center">الرمز الرئيسي</button>
+                            <button type="button" data-emblem-btn="bars" onclick="selectEmblemPart('bars')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">التقارير</button>
+                            <button type="button" data-emblem-btn="hub" onclick="selectEmblemPart('hub')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">الشبكة والفروع</button>
+                            <button type="button" data-emblem-btn="pixels" onclick="selectEmblemPart('pixels')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">السحابة</button>
                         </div>
 
                         <div class="space-y-1.5">
-                            <div id="ssEmblemTag" class="font-mono text-xs text-amberGold font-bold">SMARTSOFT CORE • النظام المتكامل</div>
-                            <h2 id="ssEmblemTitle" class="font-heading font-extrabold text-xl text-white">حرف S — تشغيل MarketSoft و TakeAwaySoft</h2>
+                            <div id="ssEmblemTag" class="font-mono text-[11px] sm:text-xs text-amberGold font-bold">SMARTSOFT CORE • النظام المتكامل</div>
+                            <h2 id="ssEmblemTitle" class="font-heading font-extrabold text-lg sm:text-xl text-white">حرف S — تشغيل MarketSoft و TakeAwaySoft</h2>
                             <p id="ssEmblemDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                                 يربط بين إدارة الأنشطة التجارية والمخازن والحسابات والأقساط في MarketSoft وإدارة المطاعم والطاولات والطيارين والورديات في TakeAwaySoft.
                             </p>
@@ -452,10 +485,14 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-2.5 pt-2">
-                            <button type="button" onclick="downloadSmartSoftInstaller()" class="h-10 px-4 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors">
+                        <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+                            <a
+                                href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                                download="SmartSoft Inc Installer.rar"
+                                class="h-10 px-4 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                            >
                                 <span>⬇ تحميل SmartSoft Installer</span>
-                            </button>
+                            </a>
                             <button type="button" onclick="openModal('projectModal')" class="h-10 px-4 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-bold text-white cursor-pointer transition-colors">
                                 طلب عرض تجريبي
                             </button>
@@ -465,25 +502,25 @@
             </div>
 
             <!-- Two-Column Overview: Orbital Radar & CTAs -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
                 <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center justify-center">
-                    <div class="relative w-full max-w-[460px] aspect-square flex items-center justify-center select-none">
+                    <div class="relative w-full max-w-[330px] sm:max-w-[420px] md:max-w-[460px] aspect-square flex items-center justify-center select-none">
 
                         <div class="absolute inset-2 rounded-full border border-amberGold/25"></div>
                         <div class="absolute inset-2 rounded-full border-2 border-transparent border-t-amberGold/70 border-r-amberGold/40 -rotate-12"></div>
-                        <div class="absolute inset-10 rounded-full border border-borderDark/90"></div>
-                        <div class="absolute inset-20 rounded-full border border-amberGold/20"></div>
-                        <div class="absolute inset-28 rounded-full border border-borderDark/70"></div>
+                        <div class="absolute inset-8 sm:inset-10 rounded-full border border-borderDark/90"></div>
+                        <div class="absolute inset-16 sm:inset-20 rounded-full border border-amberGold/20"></div>
+                        <div class="absolute inset-24 sm:inset-28 rounded-full border border-borderDark/70"></div>
                         <div class="absolute inset-2 rounded-full radar-sector pointer-events-none"></div>
 
                         <button
                             type="button"
                             onclick="openModal('platformLauncherModal')"
                             title="تشغيل منظومة SmartSoft Core"
-                            class="relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#0B0C10] border border-amberGold/70 shadow-[0_0_38px_rgba(245,158,11,0.32)] flex items-center justify-center group hover:scale-105 transition-transform cursor-pointer"
+                            class="relative z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-[#0B0C10] border border-amberGold/70 shadow-[0_0_38px_rgba(245,158,11,0.32)] flex items-center justify-center group hover:scale-105 transition-transform cursor-pointer"
                         >
-                            <svg class="w-10 h-10 sm:w-11 sm:h-11 text-amberGold drop-shadow-[0_0_10px_rgba(245,158,11,0.65)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <svg class="w-8 h-8 sm:w-11 sm:h-11 text-amberGold drop-shadow-[0_0_10px_rgba(245,158,11,0.65)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2.5 8.5 12 14l9.5-5.5L12 3z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 13.5L12 19l9.5-5.5" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 18.5L12 24l9.5-5.5" transform="translate(0 -5)" />
@@ -491,42 +528,42 @@
                         </button>
 
                         <button type="button" onclick="openModuleModal(1)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             نقاط البيع
                         </button>
 
                         <button type="button" onclick="openModuleModal(2)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute top-[18%] right-1 sm:right-2 z-20 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute top-[15%] sm:top-[18%] right-0 sm:right-2 z-20 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9.5px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             الحسابات وتخطيط الموارد
                         </button>
 
                         <button type="button" onclick="openModuleModal(3)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute top-1/2 -translate-y-1/2 right-0 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute top-1/2 -translate-y-1/2 right-0 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             المخازن والفروع
                         </button>
 
                         <button type="button" onclick="openModuleModal(4)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute bottom-[17%] right-2 sm:right-4 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute bottom-[15%] sm:bottom-[17%] right-1 sm:right-4 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             الموظفون والرواتب
                         </button>
 
                         <button type="button" onclick="openModuleModal(5)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node active-node absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap cursor-pointer">
+                            class="orbital-node active-node absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-white whitespace-nowrap cursor-pointer">
                             الصلاحيات
                         </button>
 
                         <button type="button" onclick="openModuleModal(6)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute bottom-[18%] left-4 sm:left-8 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute bottom-[16%] sm:bottom-[18%] left-2 sm:left-8 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             الخزائن
                         </button>
 
                         <button type="button" onclick="openModuleModal(7)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute top-1/2 -translate-y-1/2 left-0 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute top-1/2 -translate-y-1/2 left-0 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             التجارة الإلكترونية
                         </button>
 
                         <button type="button" onclick="openModuleModal(8)" onmouseenter="highlightOrbitalNode(this)"
-                            class="orbital-node absolute top-[18%] left-1 sm:left-3 z-20 px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            class="orbital-node absolute top-[15%] sm:top-[18%] left-0 sm:left-3 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
                             العروض والكوبونات
                         </button>
                     </div>
@@ -536,7 +573,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 order-1 lg:order-2 text-right space-y-6">
+                <div class="lg:col-span-6 order-1 lg:order-2 text-right space-y-5 sm:space-y-6">
                     <div>
                         <div class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-[1.15]">
                             SmartSoft Core
@@ -553,11 +590,11 @@
                         نقاط البيع، الحسابات، المخازن، الموظفين، الخزائن، والتجارة الإلكترونية في نظام واحد مترابط.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
                         <button
                             type="button"
                             onclick="openModal('projectModal')"
-                            class="h-12 px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-glow inline-flex items-center gap-2.5 transition-all cursor-pointer"
+                            class="h-11 sm:h-12 px-6 sm:px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-glow inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
                         >
                             <span>احجز عرضاً تجريبياً</span>
                             <span class="text-base leading-none">←</span>
@@ -565,50 +602,49 @@
 
                         <a
                             href="#modules"
-                            class="h-12 px-7 rounded-lg bg-[#14120E]/90 hover:bg-charcoalHover border border-amberGold/55 text-amberGold font-heading font-bold text-sm inline-flex items-center justify-center transition-all"
+                            class="h-11 sm:h-12 px-6 sm:px-7 rounded-lg bg-[#14120E]/90 hover:bg-charcoalHover border border-amberGold/55 text-amberGold font-heading font-bold text-sm inline-flex items-center justify-center transition-all"
                         >
                             شاهد الوحدات
                         </a>
                     </div>
 
-                    <!-- Direct Download Strip for SmartSoft Installer -->
                     <div class="pt-1 max-w-xl">
-                        <button
-                            type="button"
-                            onclick="downloadSmartSoftInstaller()"
-                            class="w-full px-5 py-3.5 rounded-lg border border-dashed border-amberGold/45 hover:border-amberGold bg-[#0D0C0A]/80 hover:bg-charcoal/90 flex items-center justify-between gap-4 transition-all cursor-pointer group"
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full px-4 sm:px-5 py-3.5 rounded-lg border border-dashed border-amberGold/45 hover:border-amberGold bg-[#0D0C0A]/80 hover:bg-charcoal/90 flex items-center justify-between gap-3 transition-all cursor-pointer group"
                         >
-                            <span class="inline-flex items-center gap-2.5 text-amberGold font-semibold text-xs sm:text-sm">
+                            <span class="inline-flex items-center gap-2 text-amberGold font-semibold text-xs sm:text-sm">
                                 <svg class="w-4 h-4 shrink-0 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16.5v2.25A2.25 2.25 0 006.25 21h11.5A2.25 2.25 0 0020 18.75V16.5M12 3v12.75m0 0l-4.5-4.5M12 15.75l4.5-4.5" />
                                 </svg>
-                                <span>تحميل برنامج التثبيت (SmartSoft Installer)</span>
+                                <span>تحميل برنامج التثبيت (SmartSoft Inc Installer)</span>
                             </span>
-                            <span class="font-mono text-xs text-slate-400">
-                                Windows Installer
+                            <span class="font-mono text-[11px] sm:text-xs text-slate-400 shrink-0">
+                                Windows • RAR
                             </span>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <!-- Telemetry Metrics Row -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-                <div class="stat-bracket-card px-6 py-5 rounded-sm">
-                    <div class="text-xs text-slate-400 font-medium mb-2">وحدة</div>
-                    <div class="font-mono font-extrabold text-3xl sm:text-4xl text-white mb-2">12</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-2">
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">وحدة</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white mb-1.5 sm:mb-2">12</div>
                     <div class="text-xs text-slate-400">وحدة مترابطة</div>
                 </div>
 
-                <div class="stat-bracket-card px-6 py-5 rounded-sm">
-                    <div class="text-xs text-slate-400 font-medium mb-2">طبقات</div>
-                    <div class="font-mono font-extrabold text-3xl sm:text-4xl text-white mb-2">4</div>
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">طبقات</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white mb-1.5 sm:mb-2">4</div>
                     <div class="text-xs text-slate-400">طبقات في بنية واحدة</div>
                 </div>
 
-                <div class="stat-bracket-card px-6 py-5 rounded-sm">
-                    <div class="text-xs text-slate-400 font-medium mb-2">عميل</div>
-                    <div class="font-mono font-extrabold text-3xl sm:text-4xl text-amberGold mb-2">97+</div>
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">عميل</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-amberGold mb-1.5 sm:mb-2">97+</div>
                     <div class="text-xs text-slate-400">عميل يعمل على المنصة</div>
                 </div>
             </div>
@@ -617,17 +653,17 @@
     </section>
 
     <!-- PAGE 2: SERVICES & 12 MODULES SHOWCASE -->
-    <main id="modules" class="relative bg-tech-grid pt-12 pb-20">
+    <main id="modules" class="relative bg-tech-grid pt-10 sm:pt-12 pb-16 sm:pb-20">
         <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[680px] h-[260px] bg-amberGold/5 blur-[140px] rounded-full"></div>
 
-        <div class="max-w-[1260px] mx-auto px-4 sm:px-8">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
 
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
                 <div>
                     <div class="font-mono text-xs sm:text-[13px] text-amberGold tracking-wide mb-2" data-i18n="sec01Tag">
                         // القسم 01 • الوحدات والخدمات
                     </div>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-tight" data-i18n="sec01Title">
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-tight" data-i18n="sec01Title">
                         وحدات تعمل معاً كنظام واحد
                     </h2>
                 </div>
@@ -648,36 +684,36 @@
                 </div>
             </div>
 
-            <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
         </div>
     </main>
 
     <!-- PAGE 3: WORKFLOW -->
-    <section id="workflow" class="py-16 border-t border-borderDark bg-[#090A0D]">
-        <div class="max-w-[1260px] mx-auto px-4 sm:px-8">
+    <section id="workflow" class="py-12 sm:py-16 border-t border-borderDark bg-[#090A0D]">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
             <div class="font-mono text-xs text-amberGold mb-2">// القسم 02 • طريقة العمل</div>
-            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-8">
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-6 sm:mb-8">
                 كيف نطبق أنظمة SmartSoft في نشاطك بخطوات واضحة
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-                <div class="p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
                     <div class="font-mono text-xs text-amberGold font-bold">01 • التحليل</div>
                     <h3 class="font-heading font-bold text-lg text-white">دراسة النشاط والفروع</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تحديد احتياجات MarketSoft أو TakeAwaySoft وعدد الفروع ونقاط البيع والطابعات والخزائن.</p>
                 </div>
-                <div class="p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
                     <div class="font-mono text-xs text-amberGold font-bold">02 • التهيئة</div>
                     <h3 class="font-heading font-bold text-lg text-white">إعداد الصلاحيات والأصناف</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تجهيز دليل الحسابات، المخازن، الطاولات، الطيارين، العروض، وصلاحيات المستخدمين والورديات.</p>
                 </div>
-                <div class="p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
                     <div class="font-mono text-xs text-amberGold font-bold">03 • الربط والتشغيل</div>
                     <h3 class="font-heading font-bold text-lg text-white">تفعيل النسخ السحابي وProPay</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">ربط النسخ السحابي والتراخيص والتحديثات المركزية والمدفوعات المدمجة وتدريب فريق العمل.</p>
                 </div>
-                <div class="p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
                     <div class="font-mono text-xs text-amberGold font-bold">04 • المتابعة</div>
                     <h3 class="font-heading font-bold text-lg text-white">دعم فني وتطوير مستمر</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">متابعة دورية وتحديثات مستمرة لضمان استقرار العمليات وتقارير الأرباح والأقساط والورديات.</p>
@@ -687,27 +723,31 @@
     </section>
 
     <!-- PAGE 4: PRODUCTS (MARKETSOFT & TAKEAWAYSOFT) -->
-    <section id="products" class="py-16 border-t border-borderDark bg-obsidian">
-        <div class="max-w-[1260px] mx-auto px-4 sm:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <section id="products" class="py-12 sm:py-16 border-t border-borderDark bg-obsidian">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
                 <div>
                     <div class="font-mono text-xs text-amberGold mb-2">// القسم 03 • منتجاتنا الرئيسية</div>
                     <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
                         منظومة MarketSoft و TakeAwaySoft المتكاملة
                     </h2>
                 </div>
-                <button type="button" onclick="downloadSmartSoftInstaller()" class="h-11 px-6 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs sm:text-sm shadow-gold-sm inline-flex items-center gap-2 transition-all cursor-pointer shrink-0">
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="h-11 px-5 sm:px-6 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs sm:text-sm shadow-gold-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
+                >
                     <span>⬇ تحميل حزمة SmartSoft Installer</span>
-                </button>
+                </a>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="p-7 rounded-2xl bg-charcoal border border-amberGold/40 space-y-4">
-                    <div class="flex items-center justify-between">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                <div class="p-5 sm:p-7 rounded-2xl bg-charcoal border border-amberGold/40 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="font-mono text-xs text-amberGold font-bold">MARKETSOFT • الأنشطة التجارية</span>
                         <span class="px-2.5 py-1 rounded bg-amberGold/10 text-amberGold text-xs font-bold">متاجر • فروع • مخازن</span>
                     </div>
-                    <h3 class="font-heading font-extrabold text-2xl text-white">نظام MarketSoft</h3>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">نظام MarketSoft</h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
                         نظام متكامل لإدارة الأنشطة التجارية يغطي المبيعات والمشتريات والمخازن والحسابات وحسابات العملاء والأقساط والفروع والخزائن مع تكامل كامل مع باقي الوحدات الـ 12.
                     </p>
@@ -717,18 +757,22 @@
                         <li>◆ ربط مباشر بالخزائن، العروض والكوبونات، النسخ السحابي، وProPay.</li>
                     </ul>
                     <div class="pt-2">
-                        <button type="button" onclick="downloadSmartSoftInstaller()" class="h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs shadow-gold-sm inline-flex items-center gap-2 transition-all cursor-pointer">
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full sm:w-auto h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs shadow-gold-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        >
                             <span>⬇ تحميل SmartSoft Installer</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
 
-                <div class="p-7 rounded-2xl bg-charcoal border border-borderDark hover:border-amberGold/40 space-y-4 transition-colors">
-                    <div class="flex items-center justify-between">
+                <div class="p-5 sm:p-7 rounded-2xl bg-charcoal border border-borderDark hover:border-amberGold/40 space-y-4 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="font-mono text-xs text-amberGold font-bold">TAKEAWAYSOFT • المطاعم والكافيهات</span>
                         <span class="px-2.5 py-1 rounded bg-amberGold/10 text-amberGold text-xs font-bold">طلبات • طاولات • طيارون</span>
                     </div>
-                    <h3 class="font-heading font-extrabold text-2xl text-white">نظام TakeAwaySoft</h3>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">نظام TakeAwaySoft</h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
                         نظام متخصص لإدارة المطاعم والكافيهات ينظم الطلبات الخارجية، الطاولات، الطيارين، الطباعة الحرارية، والورديات بدقة وسرعة عالية.
                     </p>
@@ -738,9 +782,13 @@
                         <li>◆ طباعة حرارية سريعة وتكامل مع الصلاحيات والنسخ السحابي وProPay.</li>
                     </ul>
                     <div class="pt-2">
-                        <button type="button" onclick="downloadSmartSoftInstaller()" class="h-10 px-5 rounded-lg bg-charcoalHover hover:bg-amberGold hover:text-obsidian border border-amberGold/50 text-amberGold font-heading font-bold text-xs inline-flex items-center gap-2 transition-all cursor-pointer">
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full sm:w-auto h-10 px-5 rounded-lg bg-charcoalHover hover:bg-amberGold hover:text-obsidian border border-amberGold/50 text-amberGold font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        >
                             <span>⬇ تحميل SmartSoft Installer</span>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -748,9 +796,9 @@
     </section>
 
     <!-- PAGE 5, 6, 7, 8: ABOUT, CLIENTS, SUPPORT & CONTACT -->
-    <section id="about" class="py-16 border-t border-borderDark bg-[#090A0D]">
-        <div class="max-w-[1260px] mx-auto px-4 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section id="about" class="py-12 sm:py-16 border-t border-borderDark bg-[#090A0D]">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
 
                 <div class="lg:col-span-5 space-y-5">
                     <div class="font-mono text-xs text-amberGold tracking-wide">
@@ -768,35 +816,35 @@
                         <div class="font-mono text-amberGold">الإحداثيات الجغرافية: 26.1642° شمالاً ، 32.7267° شرقاً</div>
                     </div>
 
-                    <div id="clients" class="grid grid-cols-3 gap-3 pt-1">
-                        <div class="p-4 rounded-xl bg-charcoal border border-borderDark">
-                            <div class="font-mono font-bold text-xl text-amberGold">2003</div>
-                            <div class="text-xs text-slate-400 mt-1">سنة التأسيس</div>
+                    <div id="clients" class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-amberGold">2003</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">سنة التأسيس</div>
                         </div>
-                        <div class="p-4 rounded-xl bg-charcoal border border-borderDark">
-                            <div class="font-mono font-bold text-xl text-white">12</div>
-                            <div class="text-xs text-slate-400 mt-1">وحدة مترابطة</div>
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-white">12</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">وحدة مترابطة</div>
                         </div>
-                        <div class="p-4 rounded-xl bg-charcoal border border-borderDark">
-                            <div class="font-mono font-bold text-xl text-amberGold">24/7</div>
-                            <div class="text-xs text-slate-400 mt-1">دعم ومتابعة</div>
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-amberGold">24/7</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">دعم ومتابعة</div>
                         </div>
                     </div>
 
-                    <div id="support" class="p-4 rounded-xl bg-charcoal border border-borderDark flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot"></span>
-                            <div>
-                                <div class="text-sm font-bold text-white">الدعم الفني — SmartSoft Inc.</div>
-                                <div class="text-xs text-slate-400">الشئون - محافظة قنا - جمهورية مصر العربية • 26.1642° N, 32.7267° E</div>
+                    <div id="support" class="p-4 rounded-xl bg-charcoal border border-borderDark flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot shrink-0"></span>
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-white truncate">الدعم الفني — SmartSoft Inc.</div>
+                                <div class="text-xs text-slate-400 truncate">الشئون - محافظة قنا - جمهورية مصر العربية • 26.1642° N, 32.7267° E</div>
                             </div>
                         </div>
-                        <span class="font-mono text-xs text-amberGold">ONLINE</span>
+                        <span class="font-mono text-xs text-amberGold shrink-0">ONLINE</span>
                     </div>
                 </div>
 
-                <div id="contact" class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderDark">
-                    <h3 class="font-heading font-bold text-xl text-white mb-6">تواصل مع SmartSoft للحلول البرمجية</h3>
+                <div id="contact" class="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-charcoal border border-borderDark">
+                    <h3 class="font-heading font-bold text-xl text-white mb-5 sm:mb-6">تواصل مع SmartSoft للحلول البرمجية</h3>
                     <form onsubmit="handleContactSubmit(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -826,9 +874,9 @@
                             <label class="block text-xs text-slate-400 mb-1.5">تفاصيل إضافية</label>
                             <textarea rows="3" placeholder="اكتب تفاصيل الفروع، نقاط البيع، الطابعات، أو متطلباتك الخاصة..." class="w-full p-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white"></textarea>
                         </div>
-                        <div class="flex items-center justify-between pt-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                             <span id="contactFeedback" class="text-xs text-amberGold font-medium"></span>
-                            <button type="submit" class="h-11 px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-sm shadow-gold-sm transition-all cursor-pointer">
+                            <button type="submit" class="w-full sm:w-auto h-11 px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-sm shadow-gold-sm transition-all cursor-pointer">
                                 إرسال إلى SmartSoft
                             </button>
                         </div>
@@ -840,17 +888,17 @@
     </section>
 
     <!-- MODALS -->
-    <div id="platformLauncherModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-lg rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden">
-            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot"></span>
-                    <h3 class="font-heading font-bold text-base text-white">تشغيل منصة SmartSoft / MarketSoft</h3>
+    <div id="platformLauncherModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-lg rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot shrink-0"></span>
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-white truncate">تشغيل منصة SmartSoft / MarketSoft</h3>
                 </div>
-                <button type="button" onclick="closeModal('platformLauncherModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+                <button type="button" onclick="closeModal('platformLauncherModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
-            <div class="p-6 space-y-4">
-                <p class="text-sm text-slate-300 leading-relaxed">
+            <div class="p-4 sm:p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     اختر بيئة التشغيل للوصول إلى وحدات <strong class="text-white">SmartSoft Core</strong> المرتبطة بـ <strong class="text-amberGold">MarketSoft</strong> و<strong class="text-amberGold">TakeAwaySoft</strong>:
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -865,87 +913,96 @@
                         <div class="text-xs text-slate-400">طاولات، طيارون، طباعة حرارية وورديات</div>
                     </div>
                 </div>
-                <div class="flex items-center justify-between pt-2 text-xs text-slate-400 font-mono">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs text-slate-400 font-mono">
                     <span>EST. 2003 • QENA, EGYPT</span>
-                    <button type="button" onclick="closeModal('platformLauncherModal'); downloadSmartSoftInstaller();" class="h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs cursor-pointer">
+                    <a
+                        href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                        download="SmartSoft Inc Installer.rar"
+                        class="h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs inline-flex items-center justify-center cursor-pointer"
+                    >
                         ⬇ تحميل SmartSoft Installer
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- SINGLE INSTALLER MODAL (SmartSoft Installer) -->
-    <div id="installerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden">
-            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base text-white">تحميل برنامج التثبيت — SmartSoft Installer</h3>
-                <button type="button" onclick="closeModal('installerModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+    <div id="installerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">تحميل برنامج التثبيت — SmartSoft Installer</h3>
+                <button type="button" onclick="closeModal('installerModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
-            <div class="p-6 space-y-4">
+            <div class="p-4 sm:p-6 space-y-4">
                 <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-2 text-xs">
-                    <div class="flex justify-between text-slate-300">
+                    <div class="flex justify-between gap-2 text-slate-300">
                         <span>اسم الملف:</span>
-                        <span class="font-mono font-bold text-amberGold">SmartSoft Installer</span>
+                        <span class="font-mono font-bold text-amberGold break-all">SmartSoft Inc Installer.rar</span>
                     </div>
-                    <div class="flex justify-between text-slate-300">
+                    <div class="flex justify-between gap-2 text-slate-300">
                         <span>الناشر:</span>
                         <span class="font-semibold text-white">SmartSoft Inc. (منذ 2003)</span>
                     </div>
-                    <div class="flex justify-between text-slate-300">
+                    <div class="flex justify-between gap-2 text-slate-300">
                         <span>التوافق:</span>
                         <span class="font-mono text-slate-200">Windows 10 / 11</span>
                     </div>
                 </div>
 
-                <div id="installerFeedback" class="text-xs text-amberGold font-medium leading-relaxed"></div>
+                <div id="installerFeedback" class="text-xs text-amberGold font-medium leading-relaxed">جاهز للتحميل المباشر من مستودع SmartSoft-Site.</div>
 
-                <button
-                    type="button"
-                    onclick="downloadSmartSoftInstaller(true)"
-                    class="w-full h-11 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-sm transition-all cursor-pointer"
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="w-full h-11 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-sm inline-flex items-center justify-center transition-all cursor-pointer"
                 >
                     ⬇ تحميل SmartSoft Installer الآن
-                </button>
+                </a>
             </div>
         </div>
     </div>
 
-    <div id="moduleDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-xl rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden">
-            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span id="modalModuleCode" class="px-2.5 py-1 rounded bg-amberGold/10 border border-amberGold/30 text-amberGold font-mono text-xs font-bold"></span>
-                    <h3 id="modalModuleTitle" class="font-heading font-bold text-lg text-white"></h3>
+    <div id="moduleDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-xl rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span id="modalModuleCode" class="px-2.5 py-1 rounded bg-amberGold/10 border border-amberGold/30 text-amberGold font-mono text-xs font-bold shrink-0"></span>
+                    <h3 id="modalModuleTitle" class="font-heading font-bold text-base sm:text-lg text-white truncate"></h3>
                 </div>
-                <button type="button" onclick="closeModal('moduleDetailModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark hover:border-amberGold text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+                <button type="button" onclick="closeModal('moduleDetailModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark hover:border-amberGold text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
-            <div class="p-6 space-y-5">
-                <p id="modalModuleDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div class="p-4 sm:p-6 space-y-5">
+                <p id="modalModuleDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
 
                 <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-3">
                     <div class="text-xs font-mono text-amberGold font-semibold">// الخصائص التقنية والتكامل</div>
-                    <ul id="modalModuleFeatures" class="space-y-2 text-sm text-slate-300"></ul>
+                    <ul id="modalModuleFeatures" class="space-y-2 text-xs sm:text-sm text-slate-300"></ul>
                 </div>
 
-                <div class="flex items-center justify-between pt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                     <span class="text-xs text-slate-400 font-mono">SMARTSOFT_INC // EST_2003</span>
                     <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="closeModal('moduleDetailModal')" class="h-10 px-4 rounded-lg border border-borderDark text-xs text-slate-300 hover:text-white cursor-pointer">إغلاق</button>
-                        <button type="button" onclick="closeModal('moduleDetailModal'); downloadSmartSoftInstaller();" class="h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs cursor-pointer">تحميل البرنامج</button>
+                        <button type="button" onclick="closeModal('moduleDetailModal')" class="flex-1 sm:flex-initial h-10 px-4 rounded-lg border border-borderDark text-xs text-slate-300 hover:text-white cursor-pointer">إغلاق</button>
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="flex-1 sm:flex-initial h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs inline-flex items-center justify-center cursor-pointer"
+                        >
+                            تحميل البرنامج
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-borderDark shadow-2xl overflow-hidden">
-            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base text-white">تسجيل الدخول إلى SmartSoft Inc.</h3>
-                <button type="button" onclick="closeModal('loginModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-borderDark shadow-2xl overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">تسجيل الدخول إلى SmartSoft Inc.</h3>
+                <button type="button" onclick="closeModal('loginModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
-            <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+            <form onsubmit="handleLoginSubmit(event)" class="p-4 sm:p-6 space-y-4">
                 <div>
                     <label class="block text-xs text-slate-400 mb-1.5">البريد الإلكتروني أو اسم المستخدم</label>
                     <input type="text" required placeholder="admin@smartsoft.com" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white text-left" dir="ltr">
@@ -962,13 +1019,13 @@
         </div>
     </div>
 
-    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/40 shadow-gold-glow overflow-hidden">
-            <div class="px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base text-white">ابدأ مشروعك مع SmartSoft للحلول البرمجية</h3>
-                <button type="button" onclick="closeModal('projectModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/40 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">ابدأ مشروعك مع SmartSoft للحلول البرمجية</h3>
+                <button type="button" onclick="closeModal('projectModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
             </div>
-            <form onsubmit="handleProjectSubmit(event)" class="p-6 space-y-4">
+            <form onsubmit="handleProjectSubmit(event)" class="p-4 sm:p-6 space-y-4">
                 <div>
                     <label class="block text-xs text-slate-400 mb-1.5">الاسم</label>
                     <input type="text" required placeholder="الاسم الكريم" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white">
@@ -994,12 +1051,7 @@
     </div>
 
     <script>
-        // =========================================================================
-        // ضع هنا رابط التحميل المباشر لملف (SmartSoft Installer) المرفوع على GitHub
-        // مثال: "https://github.com/ahmed204079/smartsoft-site/releases/download/v1.0/SmartSoft.Installer.exe"
-        // أو إذا كان الملف في نفس مجلد الموقع على GitHub: "./SmartSoft%20Installer.exe"
-        // =========================================================================
-         SMARTSOFT_INSTALLER_URL = "https://github.com/ahmed204079/SmartSoft-Site/releases/download/v1.2.0/SmartSoft.Inc.Installer.rar";
+        const SMARTSOFT_INSTALLER_URL = "https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar";
 
         const modulesData = [
             {
@@ -1165,9 +1217,9 @@
             grid.innerHTML = list.map(mod => `
                 <article
                     onclick="openModuleModal(${mod.id})"
-                    class="module-card ${mod.activeDefault ? 'is-active' : ''} rounded-xl p-6 cursor-pointer flex flex-col justify-between min-h-[196px] select-none"
+                    class="module-card ${mod.activeDefault ? 'is-active' : ''} rounded-xl p-5 sm:p-6 cursor-pointer flex flex-col justify-between min-h-[180px] sm:min-h-[196px] select-none"
                 >
-                    <div class="flex items-start justify-between gap-4 mb-6">
+                    <div class="flex items-start justify-between gap-4 mb-5 sm:mb-6">
                         <span class="font-mono text-xs text-slate-400 font-medium tracking-tight">${mod.code}</span>
                         <div class="icon-box w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
                             ${mod.icon}
@@ -1175,7 +1227,7 @@
                     </div>
 
                     <div class="text-right">
-                        <h3 class="font-heading font-bold text-lg sm:text-[19px] text-white mb-2 leading-snug">
+                        <h3 class="font-heading font-bold text-lg sm:text-[19px] text-white mb-1.5 sm:mb-2 leading-snug">
                             ${mod.title}
                         </h3>
                         <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed line-clamp-2">
@@ -1232,6 +1284,12 @@
             el.classList.remove('flex');
             document.body.style.overflow = '';
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['moduleDetailModal', 'loginModal', 'projectModal', 'platformLauncherModal', 'installerModal'].forEach(closeModal);
+            }
+        });
 
         document.querySelectorAll('#moduleDetailModal, #loginModal, #projectModal, #platformLauncherModal, #installerModal').forEach(modal => {
             modal.addEventListener('click', (e) => {
@@ -1311,8 +1369,8 @@
                 const pill = document.querySelector(`[data-emblem-btn="${k}"]`);
                 if (pill) {
                     pill.className = k === key
-                        ? 'px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer'
-                        : 'px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer';
+                        ? 'px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer text-center'
+                        : 'px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center';
                 }
             });
         }
@@ -1334,29 +1392,12 @@
             selectEmblemPart(nextKey);
         }
 
-        function downloadSmartSoftInstaller(fromModal = false) {
-            const url = SMARTSOFT_INSTALLER_URL.trim();
-            if (url !== '') {
-                window.open(url, '_blank', 'noopener');
-                const feedback = document.getElementById('installerFeedback');
-                if (feedback) {
-                    feedback.textContent = "جاري بدء تحميل ملف SmartSoft Installer...";
-                }
-                return;
-            }
-
-            if (!fromModal) {
-                openModal('installerModal');
-            }
-            const feedback = document.getElementById('installerFeedback');
-            if (feedback) {
-                feedback.textContent = "انسخ رابط التحميل المباشر لملف SmartSoft Installer من GitHub وضعه في متغير SMARTSOFT_INSTALLER_URL داخل الكود، وسيعمل التحميل المباشر فوراً.";
-            }
-        }
-
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
         }
 
         function handleContactSubmit(e) {
