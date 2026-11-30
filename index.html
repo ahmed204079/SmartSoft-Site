@@ -315,23 +315,23 @@
     <section class="relative tech-grid border-b border-lineDark pt-6 sm:pt-10 pb-12 sm:pb-16 overflow-hidden">
         <div class="pointer-events-none absolute -top-24 left-1/4 w-[580px] h-[340px] bg-gold/10 blur-[150px] rounded-full"></div>
 
-        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-            <!-- شريط المسار وروابط التحميل السريعة -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-                <div class="flex flex-wrap items-center gap-1.5 text-slate-400">
-                    <a href="#top" class="hover:text-white">الرئيسية</a>
-                    <span>/</span>
-                    <a href="#platforms" class="hover:text-white">الأنظمة</a>
-                    <span>/</span>
-                    <span class="text-gold font-semibold">منظومة SmartSoft المتكاملة</span>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <button type="button" onclick="openModal('workspaceModal')" class="text-gold hover:text-goldLight font-semibold cursor-pointer">
-                        ◀ تشغيل محاكي النظام المباشر
+                <!-- أزرار التحكم السريعة -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="toggleLanguage()" id="langBtn" class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-lg border border-lineDark bg-panel hover:border-gold/60 text-xs font-mono font-bold text-slate-200 cursor-pointer transition-colors">
+                        EN
                     </button>
-                    <a href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar" download="SmartSoft Inc Installer.rar" class="text-slate-300 hover:text-gold font-semibold underline underline-offset-4">
-                        تحميل المثبت (.RAR)
+
+                    <button type="button" onclick="openModal('workspaceModal')" class="hidden sm:inline-flex h-9 sm:h-10 px-3.5 sm:px-4 rounded-lg border border-lineDark bg-panel hover:bg-panelHover text-xs sm:text-sm font-semibold text-slate-200 items-center gap-1.5 cursor-pointer transition-colors">
+                        <span>دخول النظام</span>
+                    </button>
+
+                    <button type="button" onclick="openModal('notificationsModal')" class="relative h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-lg border border-gold/50 bg-panel hover:bg-panelHover text-xs font-bold text-gold inline-flex items-center gap-1.5 cursor-pointer transition-colors" title="سجل الإشعارات والزوار والتحميلات">
+                        <span>🔔</span>
+                        <span id="notifBadgeCount" class="font-mono text-[11px] bg-gold text-obsidian px-1.5 py-0.5 rounded-full font-extrabold">0</span>
+                    </button>
+
+                    <a href="#contact" class="h-9 sm:h-10 px-3 sm:px-5 rounded-lg bg-gold hover:bg-goldDark text-obsidian font-heading font-extrabold text-xs sm:text-sm shadow-gold-btn inline-flex items-center justify-center whitespace-nowrap transition-colors">
+                        <span data-i18n="navStart">ابدأ الآن</span>
                     </a>
                 </div>
             </div>
@@ -420,40 +420,56 @@
                     </div>
 
                     <!-- رابط التحميل المباشر الظاهر والقابل للضغط -->
-                    <div class="p-3.5 sm:p-4 rounded-xl bg-panel/90 border border-dashed border-gold/50 space-y-2 max-w-xl">
+                    <div class="p-3.5 sm:p-4 rounded-xl bg-panel/90 border border-dashed border-gold/50 space-y-2.5 max-w-xl">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <a href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar" download="SmartSoft Inc Installer.rar" class="text-gold hover:text-goldLight font-bold inline-flex items-center gap-1.5">
+                            <a href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar" download="SmartSoft Inc Installer.rar" onclick="handleInstallerDownload(event)" class="text-gold hover:text-goldLight font-bold inline-flex items-center gap-1.5">
                                 <span>⬇ تحميل SmartSoft Inc Installer.rar</span>
                             </a>
-                            <span class="font-mono text-[11px] text-slate-400">WINDOWS • DIRECT</span>
+                            <div class="flex items-center gap-2 font-mono text-[11px] text-slate-300">
+                                <span class="px-2 py-0.5 rounded bg-obsidian border border-lineDark text-gold">
+                                    التحميلات: <strong id="installerDownloadCount">0</strong>
+                                </span>
+                                <span class="text-slate-400">WINDOWS • DIRECT</span>
+                            </div>
                         </div>
                         <div class="flex items-center justify-between gap-2 bg-obsidian px-3 py-2 rounded-lg border border-lineDark text-[11px] font-mono">
-                            <a href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline truncate" dir="ltr">
+                            <a href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar" target="_blank" rel="noopener noreferrer" onclick="handleInstallerDownload(event, true)" class="text-gold hover:underline truncate" dir="ltr">
                                 https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar
                             </a>
                             <button type="button" onclick="copyInstallerLink()" class="px-2.5 py-1 rounded bg-panel hover:bg-panelHover border border-lineDark text-[11px] font-sans font-bold text-slate-200 shrink-0 cursor-pointer">
                                 نسخ
                             </button>
                         </div>
+                        <div id="downloadWaAlertBox" class="hidden pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-300 bg-obsidian/90 px-3 py-2 rounded-lg border border-gold/30">
+                            <span>تم تسجيل تحميل جديد للنسخة — إرسال إشعار واتساب لرقمك:</span>
+                            <a id="downloadWaNotifyLink" href="#" target="_blank" rel="noopener noreferrer" class="font-bold text-gold underline">
+                                إرسال إلى +201010009306 ↗
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- كروت المؤشرات الرقمية -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                <div class="bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="bracket-card px-5 py-4 rounded-sm">
                     <div class="text-xs text-slate-400 mb-1">الوحدات التشغيلية</div>
                     <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white">12</div>
                     <div class="text-xs text-slate-400 mt-1">وحدة مترابطة لحظياً</div>
                 </div>
-                <div class="bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
-                    <div class="text-xs text-slate-400 mb-1">توافق الأجهزة</div>
-                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-gold">100%</div>
-                    <div class="text-xs text-slate-400 mt-1">أندرويد • آيفون • تابلت • كمبيوتر</div>
+                <div class="bracket-card px-5 py-4 rounded-sm">
+                    <div class="text-xs text-slate-400 mb-1">إجمالي الزوار</div>
+                    <div id="liveVisitorsCount" class="font-mono font-extrabold text-2xl sm:text-4xl text-gold">1</div>
+                    <div class="text-xs text-slate-400 mt-1">يتم التحديث تلقائياً مع كل زيارة</div>
                 </div>
-                <div class="bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                <div class="bracket-card px-5 py-4 rounded-sm">
+                    <div class="text-xs text-slate-400 mb-1">عدد التحميلات</div>
+                    <div id="statDownloadsCount" class="font-mono font-extrabold text-2xl sm:text-4xl text-white">0</div>
+                    <div class="text-xs text-slate-400 mt-1">حزمة SmartSoft Inc Installer</div>
+                </div>
+                <div class="bracket-card px-5 py-4 rounded-sm">
                     <div class="text-xs text-slate-400 mb-1">العملاء النشطون</div>
-                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white">97+</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-gold">97+</div>
                     <div class="text-xs text-slate-400 mt-1">منشأة وفرع يعمل بالمنظومة</div>
                 </div>
             </div>
@@ -772,6 +788,16 @@
                                 <select id="contactSysSelect" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-lineDark focus:border-gold focus:outline-none text-sm text-slate-200">
                                     <option value="MarketSoft">MarketSoft (تجاري، مخازن، حسابات، أقساط)</option>
                                     <option value="TakeAwaySoft">TakeAwaySoft (مطاعم، طاولات، طيارون، ورديات)</option>
+                                    <option value="النظامين معاً">النظامين معاً (MarketSoft + TakeAwaySoft)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">تفاصيل الطلب أو الاستفسار</label>
+                            <textarea id="contactNotesInput" rows="3" placeholder="اكتب عدد الفروع، نقاط البيع، الباقة المطلوبة، أو أي استفسار..." class="w-full p-4 rounded-lg bg-obsidian border border-lineDark focus:border-gold focus:outline-none text-sm text-white"></textarea>
+                        </div>
+
                         <div id="formStatusBox" class="hidden p-4 rounded-xl bg-gold/10 border border-gold/40 text-xs sm:text-sm text-gold space-y-2.5">
                             <div id="formStatusSummary" class="font-semibold"></div>
                             <div class="flex flex-wrap items-center gap-2">
@@ -785,13 +811,53 @@
                         </div>
 
                         <button type="submit" class="w-full sm:w-auto h-11 px-7 rounded-lg bg-gold hover:bg-goldDark text-obsidian font-heading font-extrabold text-sm shadow-gold-btn cursor-pointer transition-colors">
-                            إرسال الطلب الآن
+                            إرسال الطلب وإشعار واتساب
                         </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- نافذة سجل الإشعارات والزوار والتحميلات -->
+    <div id="notificationsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-2xl rounded-2xl bg-panel border border-gold/55 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-lineDark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold live-dot"></span>
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-white">سجل الإشعارات والزوار والتحميلات (+201010009306)</h3>
+                </div>
+                <button type="button" onclick="closeModal('notificationsModal')" class="w-8 h-8 rounded-lg bg-panel border border-lineDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-obsidian border border-lineDark">
+                        <div class="text-[11px] text-slate-400">الزوار</div>
+                        <div id="modalVisitorsCount" class="font-mono text-lg font-extrabold text-gold mt-0.5">1</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-obsidian border border-lineDark">
+                        <div class="text-[11px] text-slate-400">التحميلات</div>
+                        <div id="modalDownloadsCount" class="font-mono text-lg font-extrabold text-white mt-0.5">0</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-obsidian border border-lineDark">
+                        <div class="text-[11px] text-slate-400">الطلبات المسجلة</div>
+                        <div id="modalLeadsCount" class="font-mono text-lg font-extrabold text-gold mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div id="notificationsFeedList" class="max-h-72 overflow-y-auto space-y-2.5 text-xs"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-lineDark">
+                    <button type="button" onclick="clearNotificationsLog()" class="h-9 px-3.5 rounded-lg border border-lineDark bg-obsidian hover:bg-panelHover text-xs font-bold text-slate-300 cursor-pointer">
+                        مسح السجل
+                    </button>
+                    <button type="button" onclick="closeModal('notificationsModal')" class="h-9 px-5 rounded-lg bg-gold hover:bg-goldDark text-obsidian font-heading font-extrabold text-xs cursor-pointer">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- الفوتر -->
     <footer class="bg-[#050608] border-t border-lineDark py-6 text-xs text-slate-400">
@@ -1004,10 +1070,11 @@
             if (e.key === "Escape") {
                 closeModal("moduleModal");
                 closeModal("workspaceModal");
+                closeModal("notificationsModal");
             }
         });
 
-        ["moduleModal", "workspaceModal"].forEach((id) => {
+        ["moduleModal", "workspaceModal", "notificationsModal"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) {
                 el.addEventListener("click", (e) => {
@@ -1015,6 +1082,159 @@
                 });
             }
         });
+
+        const STATS_STORAGE_KEY = "smartsoft_live_stats_v1";
+        const NOTIFS_STORAGE_KEY = "smartsoft_notifications_log_v1";
+
+        function getStatsState() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STATS_STORAGE_KEY) || "null");
+                if (raw && typeof raw.visitors === "number" && typeof raw.downloads === "number") {
+                    return raw;
+                }
+            } catch (err) {
+                // تجاهل خطأ التخزين المحلي
+            }
+            return { visitors: 1, downloads: 0 };
+        }
+
+        function saveStatsState(state) {
+            try {
+                localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                // تجاهل خطأ التخزين المحلي
+            }
+        }
+
+        function getNotificationsLog() {
+            try {
+                const list = JSON.parse(localStorage.getItem(NOTIFS_STORAGE_KEY) || "[]");
+                return Array.isArray(list) ? list : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function pushNotificationEvent(typeLabel, detailText, waUrl = "") {
+            const timestamp = new Date().toLocaleString("ar-EG");
+            const current = getNotificationsLog();
+            current.unshift({
+                id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+                type: typeLabel,
+                detail: detailText,
+                waUrl,
+                timestamp
+            });
+            try {
+                localStorage.setItem(NOTIFS_STORAGE_KEY, JSON.stringify(current.slice(0, 40)));
+            } catch (err) {
+                // تجاهل خطأ التخزين المحلي
+            }
+            refreshTelemetryUI();
+        }
+
+        function recordPageVisit() {
+            const stats = getStatsState();
+            const sessionFlag = "smartsoft_visit_counted_session";
+            try {
+                if (!sessionStorage.getItem(sessionFlag)) {
+                    stats.visitors += 1;
+                    sessionStorage.setItem(sessionFlag, "1");
+                    saveStatsState(stats);
+                    pushNotificationEvent("زيارة جديدة", `دخول زائر جديد إلى منصة SmartSoft Core (إجمالي الزوار: ${stats.visitors}).`);
+                }
+            } catch (err) {
+                stats.visitors += 1;
+                saveStatsState(stats);
+            }
+        }
+
+        function handleInstallerDownload(event, openInNewTab = false) {
+            const stats = getStatsState();
+            stats.downloads += 1;
+            saveStatsState(stats);
+
+            const timestamp = new Date().toLocaleString("ar-EG");
+            const waText = [
+                "*إشعار تحميل جديد — SmartSoft Inc Installer.rar*",
+                `• رقم التحميل: #${stats.downloads}`,
+                `• الملف: SmartSoft Inc Installer.rar`,
+                `• الوقت: ${timestamp}`
+            ].join("\n");
+            const waUrl = `https://wa.me/${OWNER_WHATSAPP_PHONE}?text=${encodeURIComponent(waText)}`;
+
+            const alertBox = document.getElementById("downloadWaAlertBox");
+            const waLink = document.getElementById("downloadWaNotifyLink");
+            if (waLink) waLink.href = waUrl;
+            if (alertBox) alertBox.classList.remove("hidden");
+
+            pushNotificationEvent(
+                "تحميل نسخة البرنامج",
+                `تم بدء تحميل SmartSoft Inc Installer.rar (العدد الكلي: ${stats.downloads}).`,
+                waUrl
+            );
+
+            showToast(`تم احتساب التحميل رقم (${stats.downloads}) • يمكنك إرسال إشعار واتساب الآن.`);
+
+            if (openInNewTab && event) {
+                event.preventDefault();
+                window.open(INSTALLER_DIRECT_URL, "_blank", "noopener,noreferrer");
+            }
+        }
+
+        function refreshTelemetryUI() {
+            const stats = getStatsState();
+            const logs = getNotificationsLog();
+            const leadsCount = logs.filter((item) => item.type.includes("تسجيل") || item.type.includes("طلب")).length;
+
+            const visitorsEl = document.getElementById("liveVisitorsCount");
+            const downloadsStatEl = document.getElementById("statDownloadsCount");
+            const downloadsBtnEl = document.getElementById("installerDownloadCount");
+            const badgeEl = document.getElementById("notifBadgeCount");
+
+            const mVisitors = document.getElementById("modalVisitorsCount");
+            const mDownloads = document.getElementById("modalDownloadsCount");
+            const mLeads = document.getElementById("modalLeadsCount");
+            const feedList = document.getElementById("notificationsFeedList");
+
+            if (visitorsEl) visitorsEl.textContent = stats.visitors.toLocaleString("en-US");
+            if (downloadsStatEl) downloadsStatEl.textContent = stats.downloads.toLocaleString("en-US");
+            if (downloadsBtnEl) downloadsBtnEl.textContent = stats.downloads.toLocaleString("en-US");
+            if (badgeEl) badgeEl.textContent = String(logs.length);
+
+            if (mVisitors) mVisitors.textContent = stats.visitors.toLocaleString("en-US");
+            if (mDownloads) mDownloads.textContent = stats.downloads.toLocaleString("en-US");
+            if (mLeads) mLeads.textContent = leadsCount.toLocaleString("en-US");
+
+            if (feedList) {
+                if (logs.length === 0) {
+                    feedList.innerHTML = `<div class="p-4 rounded-xl bg-obsidian border border-lineDark text-slate-400 text-center">لا توجد إشعارات مسجلة حالياً.</div>`;
+                } else {
+                    feedList.innerHTML = logs.map((entry) => `
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-lineDark flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-gold/15 text-gold font-bold text-[11px]">${entry.type}</span>
+                                    <span class="font-mono text-[10px] text-slate-400">${entry.timestamp}</span>
+                                </div>
+                                <div class="text-slate-200 leading-relaxed">${entry.detail}</div>
+                            </div>
+                            ${entry.waUrl ? `<a href="${entry.waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-bold text-[11px] shrink-0 text-center">واتساب ↗</a>` : ""}
+                        </div>
+                    `).join("");
+                }
+            }
+        }
+
+        function clearNotificationsLog() {
+            try {
+                localStorage.removeItem(NOTIFS_STORAGE_KEY);
+            } catch (err) {
+                // تجاهل خطأ التخزين المحلي
+            }
+            refreshTelemetryUI();
+            showToast("تم مسح سجل الإشعارات.");
+        }
 
         function renderModulesGrid() {
             const container = document.getElementById("modulesContainer");
@@ -1204,15 +1424,21 @@
                 waLink.href = `https://wa.me/${OWNER_WHATSAPP_PHONE}?text=${encodeURIComponent(latestLeadText)}`;
             }
 
+            pushNotificationEvent(
+                "تسجيل / طلب جديد",
+                `${name} (${phone}) — ${org} • النظام: ${sys}`,
+                `https://wa.me/${OWNER_WHATSAPP_PHONE}?text=${encodeURIComponent(latestLeadText)}`
+            );
+
             if (summaryEl) {
-                summaryEl.textContent = `تم تجهيز طلب "${name}" (${org} • ${sys}) — اضغط الزر لإرسال إشعار واتساب الفوري إلى +${OWNER_WHATSAPP_PHONE}.`;
+                summaryEl.textContent = `تم تسجيل طلب "${name}" (${org} • ${sys}) — اضغط الزر لإرسال إشعار واتساب الفوري إلى +${OWNER_WHATSAPP_PHONE}.`;
             }
 
             if (box) {
                 box.classList.remove("hidden");
             }
 
-            showToast("تم تجهيز إشعار الطلب ورقمك +201010009306 جاهز للإرسال.");
+            showToast("تم تسجيل الطلب وإعداد إشعار واتساب إلى +201010009306.");
             e.target.reset();
         }
 
@@ -1262,8 +1488,10 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            recordPageVisit();
             renderModulesGrid();
             recalculatePlan();
+            refreshTelemetryUI();
         });
     </script>
 </body>
