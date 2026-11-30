@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07080A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SmartSoft للحلول البرمجية | MarketSoft & TakeAwaySoft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+                        heading: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07080A',
+                        charcoal: '#0E1015',
+                        charcoalHover: '#151821',
+                        borderDark: '#1E222D',
+                        amberGold: '#F59E0B',
+                        amberBright: '#D97706',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 28px -4px rgba(245, 158, 11, 0.28)',
+                        'gold-sm': '0 0 15px -2px rgba(245, 158, 11, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            background-color: #07080A;
+            color: #F8FAFC;
+            overflow-x: clip;
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: rgba(245, 158, 11, 0.18);
+        }
+
+        button, a, input, select, textarea {
+            touch-action: manipulation;
+        }
+
+        .bg-tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 158, 11, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        @media (max-width: 639px) {
+            .bg-tech-grid {
+                background-size: 32px 32px;
+            }
+        }
+
+        .module-card {
+            background: linear-gradient(145deg, #0E1015 0%, #090A0D 100%);
+            border: 1px solid #1E222D;
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .module-card:hover,
+        .module-card.is-active {
+            border-color: rgba(245, 158, 11, 0.65);
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.08) 0%, #0E1015 65%);
+            box-shadow: 0 0 30px -5px rgba(245, 158, 11, 0.22), inset 0 0 20px rgba(245, 158, 11, 0.04);
+            transform: translateY(-3px);
+        }
+
+        .module-card .icon-box {
+            background-color: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover .icon-box,
+        .module-card.is-active .icon-box {
+            background-color: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.7);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+        }
+
+        .radar-sector {
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                rgba(245, 158, 11, 0.24) 0deg,
+                rgba(245, 158, 11, 0.09) 55deg,
+                rgba(245, 158, 11, 0.01) 95deg,
+                transparent 110deg 360deg
+            );
+            -webkit-mask-image: radial-gradient(circle, transparent 0 54px, #000 55px 215px, transparent 216px);
+            mask-image: radial-gradient(circle, transparent 0 54px, #000 55px 215px, transparent 216px);
+        }
+
+        @media (min-width: 640px) {
+            .radar-sector {
+                -webkit-mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
+                mask-image: radial-gradient(circle, transparent 0 64px, #000 65px 215px, transparent 216px);
+            }
+        }
+
+        .orbital-node {
+            background: rgba(11, 12, 16, 0.94);
+            border: 1px solid #242936;
+            transition: all 0.25s ease;
+        }
+
+        .orbital-node:hover,
+        .orbital-node.active-node {
+            border-color: rgba(245, 158, 11, 0.8);
+            background: rgba(245, 158, 11, 0.12);
+            box-shadow: 0 0 18px -2px rgba(245, 158, 11, 0.35);
+            color: #FFFFFF;
+        }
+
+        .stat-bracket-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(16, 18, 24, 0.85) 0%, rgba(10, 11, 15, 0.95) 100%);
+            border-bottom: 2px solid rgba(245, 158, 11, 0.65);
+        }
+
+        .stat-bracket-card::before,
+        .stat-bracket-card::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: rgba(245, 158, 11, 0.85);
+            pointer-events: none;
+        }
+
+        .stat-bracket-card::before {
+            top: 0;
+            right: 0;
+            border-top: 2px solid;
+            border-right: 2px solid;
+        }
+
+        .stat-bracket-card::after {
+            top: 0;
+            left: 0;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+
+        .ss-part {
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .ss-part:hover {
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+        }
+
+        .ss-part.is-selected {
+            filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.9));
+        }
+
+        @keyframes floatHub {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+
+        .ss-hub-float {
+            animation: floatHub 3.4s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #07080A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1E222D;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .status-dot {
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-amberGold selection:text-obsidian">
+
+    <!-- 1. TOP MICRO STATUS BAR -->
+    <div id="top" class="w-full bg-[#050608] border-b border-borderDark/80 text-[11px] sm:text-xs text-slate-400">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium text-slate-300 shrink-0">
+                <span data-i18n="founded">تأسست منذ 2003</span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-2 text-slate-400 tracking-wide truncate">
+                <span data-i18n="location">الموقع 26.1642° شمالاً • 32.7267° شرقاً • الشئون - محافظة قنا - جمهورية مصر العربية</span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="text-slate-300 font-medium" data-i18n="sysStatus">النظام متصل</span>
+                <span class="w-2 h-2 rounded-full bg-amberGold status-dot shadow-[0_0_8px_#F59E0B]"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full bg-obsidian/92 backdrop-blur-md border-b border-borderDark">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+
+            <a href="#heroOverview" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+                <div class="inline-flex items-center gap-2 sm:gap-2.5 select-none transition-transform duration-300 group-hover:scale-[1.02] min-w-0" dir="ltr">
+                    <svg viewBox="0 0 120 84" class="h-8 sm:h-10 lg:h-11 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="navSGrad" x1="12" y1="8" x2="72" y2="78" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FF7A00"/>
+                                <stop offset="50%" stop-color="#F94800"/>
+                                <stop offset="100%" stop-color="#B91C00"/>
+                            </linearGradient>
+                            <linearGradient id="navSAccent" x1="0" y1="20" x2="88" y2="68" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FF9A1F"/>
+                                <stop offset="100%" stop-color="#EA3800"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="9" width="6" height="6" rx="1" fill="#FF8A00"/>
+                        <rect x="11" y="17" width="6" height="6" rx="1" fill="#F95700"/>
+                        <rect x="18" y="24" width="5" height="5" rx="1" fill="#EA3800"/>
+                        <path d="M59 13C45 10 28 16 27 28C26 39 42 42 52 46C63 50 67 57 63 66C58 75 39 78 16 74C25 70 43 68 48 61C52 55 45 50 35 46C23 41 18 33 21 23C25 12 43 8 59 13Z" fill="url(#navSGrad)"/>
+                        <path d="M44 13C53 10 64 11 69 16C62 16 53 16 44 20V13Z" fill="url(#navSAccent)"/>
+                        <path d="M13 75C24 68 42 66 56 69C44 74 27 77 13 75Z" fill="url(#navSAccent)"/>
+                        <rect x="33" y="54" width="4" height="7" rx="0.8" fill="#FF8A00"/>
+                        <rect x="39" y="50" width="4" height="11" rx="0.8" fill="#F95700"/>
+                        <rect x="45" y="46" width="4" height="15" rx="0.8" fill="#EA3800"/>
+                        <path d="M22 36C7 45 6 58 21 63C13 56 14 46 25 39" fill="#FF7A00"/>
+                        <path d="M58 63C73 57 81 47 78 37C75 45 67 53 55 59" fill="#FF7A00"/>
+                        <circle cx="88" cy="40" r="6" stroke="#FF6A00" stroke-width="2.4" fill="#07080A"/>
+                        <circle cx="88" cy="40" r="2.2" fill="#FF8A00"/>
+                        <line x1="88" y1="34" x2="88" y2="23" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="88" cy="21" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
+                        <line x1="93" y1="36" x2="103" y2="28" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="105" cy="26.5" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
+                        <line x1="94" y1="41" x2="106" y2="43" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="108.5" cy="43.5" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
+                        <line x1="92" y1="45" x2="101" y2="55" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="103" cy="57" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
+                        <line x1="86" y1="46" x2="82" y2="57" stroke="#FF6A00" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="81" cy="59.5" r="2.6" stroke="#FF6A00" stroke-width="1.8" fill="#07080A"/>
+                    </svg>
+                    <div class="flex flex-col min-w-0">
+                        <span class="font-heading font-extrabold text-sm sm:text-lg lg:text-xl tracking-tight bg-gradient-to-l from-[#FF6A00] via-[#F97316] to-[#F59E0B] bg-clip-text text-transparent leading-none truncate">
+                            SmartSoft Inc.
+                        </span>
+                        <span class="hidden sm:block text-[10px] text-slate-400 font-medium mt-0.5 truncate" dir="rtl">للحلول البرمجية • منذ 2003</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#heroOverview" class="text-white hover:text-amberGold transition-colors" data-i18n="navHome">الرئيسية</a>
+                <a href="#modules" class="hover:text-amberGold transition-colors" data-i18n="navServices">خدماتنا</a>
+                <a href="#workflow" class="hover:text-amberGold transition-colors" data-i18n="navWorkflow">طريقة العمل</a>
+                <a href="#products" class="hover:text-amberGold transition-colors" data-i18n="navProducts">منتجاتنا</a>
+                <a href="#about" class="hover:text-amberGold transition-colors" data-i18n="navAbout">من نحن</a>
+                <a href="#clients" class="hover:text-amberGold transition-colors" data-i18n="navClients">عملاؤنا</a>
+                <a href="#support" class="hover:text-amberGold transition-colors" data-i18n="navSupport">الدعم الفني</a>
+                <a href="#contact" class="hover:text-amberGold transition-colors" data-i18n="navContact">تواصل معنا</a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-lg border border-borderDark bg-charcoal hover:border-amberGold/50 text-xs font-mono font-semibold text-slate-200 transition-all cursor-pointer">
+                    EN
+                </button>
+
+                <button onclick="openModal('loginModal')" class="hidden sm:flex h-9 sm:h-10 px-3 sm:px-4 rounded-lg border border-borderDark bg-charcoal hover:bg-charcoalHover hover:border-slate-600 text-xs sm:text-sm font-medium text-slate-200 items-center gap-2 transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span data-i18n="btnLogin">دخول</span>
+                </button>
+
+                <button onclick="openModal('projectModal')" class="h-9 sm:h-10 px-3 sm:px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs sm:text-sm shadow-gold-sm transition-all cursor-pointer whitespace-nowrap">
+                    <span data-i18n="btnStart">ابدأ مشروعك</span>
+                </button>
+
+                <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة" aria-expanded="false" class="xl:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-borderDark bg-charcoal flex items-center justify-center text-slate-200 hover:border-amberGold/50 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden xl:hidden bg-charcoal border-b border-borderDark px-4 sm:px-6 py-4 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs sm:text-sm font-medium text-slate-300">
+                <a href="#heroOverview" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">الرئيسية</a>
+                <a href="#modules" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">خدماتنا</a>
+                <a href="#workflow" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">طريقة العمل</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">منتجاتنا</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">من نحن</a>
+                <a href="#clients" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">عملاؤنا</a>
+                <a href="#support" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">الدعم الفني</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg bg-obsidian/70 hover:text-amberGold">تواصل معنا</a>
+            </div>
+            <div class="sm:hidden pt-1">
+                <button type="button" onclick="toggleMobileMenu(); openModal('loginModal');" class="w-full h-10 rounded-lg border border-borderDark bg-obsidian text-xs font-bold text-slate-200 cursor-pointer">
+                    تسجيل الدخول إلى النظام
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE 1: FULL-WIDTH HERO & INTERACTIVE EMBLEM STAGE -->
+    <section id="heroOverview" class="relative bg-tech-grid border-b border-borderDark pt-6 sm:pt-8 pb-10 sm:pb-12 overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 left-1/4 w-[620px] h-[360px] bg-amberGold/10 blur-[150px] rounded-full"></div>
+        <div class="pointer-events-none absolute bottom-0 right-1/4 w-[420px] h-[240px] bg-[#EA3800]/5 blur-[130px] rounded-full"></div>
+
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-slate-400">
+                    <a href="#heroOverview" class="hover:text-white transition-colors">الرئيسية</a>
+                    <span class="text-slate-600">/</span>
+                    <a href="#products" class="hover:text-white transition-colors">منتجاتنا</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-amberGold font-semibold">منظومة SmartSoft • (MarketSoft &amp; TakeAwaySoft)</span>
+                </div>
+
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="inline-flex items-center gap-1.5 text-amberGold hover:text-amberBright font-semibold transition-colors cursor-pointer self-start sm:self-auto"
+                >
+                    <span>&lt; تحميل SmartSoft Installer مباشرة</span>
+                </a>
+            </div>
+
+            <!-- Full-Width Interactive SmartSoft Emblem Banner -->
+            <div id="smartsoftFullWidthStage" class="w-full rounded-2xl bg-charcoal/95 border border-amberGold/35 p-4 sm:p-6 lg:p-7 space-y-5 shadow-gold-glow">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-borderDark pb-4">
+                    <div>
+                        <div class="font-mono text-[11px] sm:text-xs text-amberGold font-semibold">// الواجهة الرئيسية • رمز SMARTSOFT التفاعلي</div>
+                        <h1 class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-white mt-1">
+                            SmartSoft Core — نظام تشغيل الأعمال
+                        </h1>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="pulseSmartsoftNetwork()" class="h-9 px-3 sm:px-3.5 rounded-lg bg-amberGold/15 hover:bg-amberGold/25 border border-amberGold/45 text-xs font-extrabold text-amberGold cursor-pointer transition-colors">
+                            ⚡ اختبار نبض الشبكة
+                        </button>
+                        <button type="button" onclick="cycleEmblemPart()" class="h-9 px-3 sm:px-3.5 rounded-lg bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-bold text-slate-200 cursor-pointer transition-colors">
+                            العنصر التالي ◀
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 items-center">
+                    <div class="xl:col-span-7 p-3 sm:p-6 rounded-xl bg-obsidian/95 border border-borderDark">
+                        <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-slate-400 mb-2">
+                            <span>STATUS: <strong id="ssNetworkState" class="text-amberGold">CONNECTED • 12 MODULES</strong></span>
+                            <span id="ssSelectedCode" class="text-amberGold font-bold">PART: RIBBON-CORE</span>
+                        </div>
+
+                        <svg id="smartsoftInteractiveSvg" viewBox="0 0 440 255" class="w-full h-auto max-h-[340px] sm:max-h-[360px] select-none mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ssAmberGrad" x1="115" y1="22" x2="255" y2="165" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FBBF24"/>
+                                    <stop offset="52%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#B45309"/>
+                                </linearGradient>
+                                <linearGradient id="ssWaveGrad" x1="36" y1="225" x2="404" y2="212" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#D97706"/>
+                                    <stop offset="55%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#FBBF24"/>
+                                </linearGradient>
+                            </defs>
+
+                            <ellipse cx="220" cy="108" rx="145" ry="78" stroke="rgba(245, 158, 11, 0.16)" stroke-width="1.2" stroke-dasharray="6 6"/>
+                            <ellipse cx="220" cy="108" rx="96" ry="54" stroke="rgba(245, 158, 11, 0.12)" stroke-width="1"/>
+
+                            <g id="ss-part-pixels" class="ss-part" onclick="selectEmblemPart('pixels')" role="button" tabindex="0">
+                                <rect x="144" y="24" width="15" height="15" rx="3" fill="#FBBF24"/>
+                                <rect x="122" y="42" width="15" height="15" rx="3" fill="#F59E0B"/>
+                                <rect x="139" y="59" width="13" height="13" rx="3" fill="#D97706"/>
+                            </g>
+
+                            <g id="ss-part-ribbon" class="ss-part is-selected" onclick="selectEmblemPart('ribbon')" role="button" tabindex="0">
+                                <path d="M232 32C198 24 154 39 152 69C150 97 190 104 216 115C242 126 250 143 240 162C228 183 180 190 126 181C150 170 194 166 205 149C215 134 198 123 172 112C142 99 131 80 138 56C146 30 192 22 232 32Z" fill="url(#ssAmberGrad)"/>
+                                <path d="M192 32C216 24 242 27 255 39C237 39 215 39 192 50V32Z" fill="#FBBF24"/>
+                            </g>
+
+                            <g id="ss-part-bars" class="ss-part" onclick="selectEmblemPart('bars')" role="button" tabindex="0">
+                                <rect x="171" y="135" width="11" height="18" rx="2.5" fill="#FBBF24"/>
+                                <rect x="187" y="125" width="11" height="28" rx="2.5" fill="#F59E0B"/>
+                                <rect x="203" y="114" width="11" height="39" rx="2.5" fill="#FFFFFF"/>
+                            </g>
+
+                            <g id="ss-part-hub" class="ss-part ss-hub-float" onclick="selectEmblemPart('hub')" role="button" tabindex="0">
+                                <path d="M152 90C116 112 114 144 150 157C131 140 133 114 160 98" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M228 155C268 142 288 116 281 90C272 112 252 131 222 146" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+
+                                <circle cx="296" cy="98" r="15" stroke="#F59E0B" stroke-width="4.2" fill="#0E1015"/>
+                                <circle cx="296" cy="98" r="5.5" fill="#FBBF24"/>
+
+                                <line x1="296" y1="83" x2="296" y2="55" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="296" cy="50" r="6.5" stroke="#F59E0B" stroke-width="3" fill="#0E1015"/>
+
+                                <line x1="308" y1="88" x2="333" y2="69" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="338" cy="65" r="6.5" stroke="#F59E0B" stroke-width="3" fill="#0E1015"/>
+
+                                <line x1="311" y1="100" x2="340" y2="105" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="346" cy="106" r="6.5" stroke="#FBBF24" stroke-width="3" fill="#0E1015"/>
+
+                                <line x1="306" y1="111" x2="329" y2="134" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="334" cy="139" r="6.5" stroke="#F59E0B" stroke-width="3" fill="#0E1015"/>
+
+                                <line x1="291" y1="112" x2="281" y2="139" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round"/>
+                                <circle cx="279" cy="145" r="6.5" stroke="#F59E0B" stroke-width="3" fill="#0E1015"/>
+                            </g>
+
+                            <text x="220" y="196" text-anchor="middle" fill="#F59E0B" font-family="Cairo, sans-serif" font-weight="800" font-size="25">Smart Soft</text>
+                            <text x="220" y="214" text-anchor="middle" fill="#94A3B8" font-family="Cairo, sans-serif" font-weight="600" font-size="12">حلول ذكية لإدارة أعمالك</text>
+                            <path d="M36 232C140 214 295 236 404 212C325 234 165 242 36 232Z" fill="url(#ssWaveGrad)"/>
+                        </svg>
+
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-slate-400">
+                            <span>انقر على أي جزء في الشعار لمعاينة دوره</span>
+                            <span id="ssPulseMetric" class="text-amberGold">LATENCY: 11ms • SYNC OK</span>
+                        </div>
+                    </div>
+
+                    <div class="xl:col-span-5 p-4 sm:p-5 rounded-xl bg-obsidian/80 border border-borderDark space-y-4">
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+                            <button type="button" data-emblem-btn="ribbon" onclick="selectEmblemPart('ribbon')" class="px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer text-center">الرمز الرئيسي</button>
+                            <button type="button" data-emblem-btn="bars" onclick="selectEmblemPart('bars')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">التقارير</button>
+                            <button type="button" data-emblem-btn="hub" onclick="selectEmblemPart('hub')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">الشبكة والفروع</button>
+                            <button type="button" data-emblem-btn="pixels" onclick="selectEmblemPart('pixels')" class="px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center">السحابة</button>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div id="ssEmblemTag" class="font-mono text-[11px] sm:text-xs text-amberGold font-bold">SMARTSOFT CORE • النظام المتكامل</div>
+                            <h2 id="ssEmblemTitle" class="font-heading font-extrabold text-lg sm:text-xl text-white">حرف S — تشغيل MarketSoft و TakeAwaySoft</h2>
+                            <p id="ssEmblemDesc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                يربط بين إدارة الأنشطة التجارية والمخازن والحسابات والأقساط في MarketSoft وإدارة المطاعم والطاولات والطيارين والورديات في TakeAwaySoft.
+                            </p>
+                        </div>
+
+                        <div class="pt-1">
+                            <div class="text-[11px] font-mono text-slate-400 mb-2">الوحدات المرتبطة بهذا الجزء:</div>
+                            <div id="ssLinkedChips" class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="openModuleModal(1)" class="px-2.5 py-1 rounded-md bg-charcoal hover:bg-amberGold/20 border border-borderDark text-[11px] font-bold text-slate-200 cursor-pointer">نقاط البيع</button>
+                                <button type="button" onclick="openModuleModal(3)" class="px-2.5 py-1 rounded-md bg-charcoal hover:bg-amberGold/20 border border-borderDark text-[11px] font-bold text-slate-200 cursor-pointer">المخازن والفروع</button>
+                                <button type="button" onclick="openModuleModal(6)" class="px-2.5 py-1 rounded-md bg-charcoal hover:bg-amberGold/20 border border-borderDark text-[11px] font-bold text-slate-200 cursor-pointer">الخزائن</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+                            <a
+                                href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                                download="SmartSoft Inc Installer.rar"
+                                class="h-10 px-4 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                            >
+                                <span>⬇ تحميل SmartSoft Installer</span>
+                            </a>
+                            <button type="button" onclick="openModal('projectModal')" class="h-10 px-4 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-bold text-white cursor-pointer transition-colors">
+                                طلب عرض تجريبي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Overview: Orbital Radar & CTAs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+
+                <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center justify-center">
+                    <div class="relative w-full max-w-[330px] sm:max-w-[420px] md:max-w-[460px] aspect-square flex items-center justify-center select-none">
+
+                        <div class="absolute inset-2 rounded-full border border-amberGold/25"></div>
+                        <div class="absolute inset-2 rounded-full border-2 border-transparent border-t-amberGold/70 border-r-amberGold/40 -rotate-12"></div>
+                        <div class="absolute inset-8 sm:inset-10 rounded-full border border-borderDark/90"></div>
+                        <div class="absolute inset-16 sm:inset-20 rounded-full border border-amberGold/20"></div>
+                        <div class="absolute inset-24 sm:inset-28 rounded-full border border-borderDark/70"></div>
+                        <div class="absolute inset-2 rounded-full radar-sector pointer-events-none"></div>
+
+                        <button
+                            type="button"
+                            onclick="openModal('platformLauncherModal')"
+                            title="تشغيل منظومة SmartSoft Core"
+                            class="relative z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-[#0B0C10] border border-amberGold/70 shadow-[0_0_38px_rgba(245,158,11,0.32)] flex items-center justify-center group hover:scale-105 transition-transform cursor-pointer"
+                        >
+                            <svg class="w-8 h-8 sm:w-11 sm:h-11 text-amberGold drop-shadow-[0_0_10px_rgba(245,158,11,0.65)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2.5 8.5 12 14l9.5-5.5L12 3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 13.5L12 19l9.5-5.5" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 18.5L12 24l9.5-5.5" transform="translate(0 -5)" />
+                            </svg>
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(1)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            نقاط البيع
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(2)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute top-[15%] sm:top-[18%] right-0 sm:right-2 z-20 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[9.5px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            الحسابات وتخطيط الموارد
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(3)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute top-1/2 -translate-y-1/2 right-0 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            المخازن والفروع
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(4)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute bottom-[15%] sm:bottom-[17%] right-1 sm:right-4 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            الموظفون والرواتب
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(5)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node active-node absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-white whitespace-nowrap cursor-pointer">
+                            الصلاحيات
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(6)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute bottom-[16%] sm:bottom-[18%] left-2 sm:left-8 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            الخزائن
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(7)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute top-1/2 -translate-y-1/2 left-0 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            التجارة الإلكترونية
+                        </button>
+
+                        <button type="button" onclick="openModuleModal(8)" onmouseenter="highlightOrbitalNode(this)"
+                            class="orbital-node absolute top-[15%] sm:top-[18%] left-0 sm:left-3 z-20 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold text-slate-200 whitespace-nowrap cursor-pointer">
+                            العروض والكوبونات
+                        </button>
+                    </div>
+
+                    <div class="mt-2 font-mono text-xs text-slate-500">
+                        12 وحدة • متصلة
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 order-1 lg:order-2 text-right space-y-5 sm:space-y-6">
+                    <div>
+                        <div class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-[1.15]">
+                            SmartSoft Core
+                        </div>
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-amberGold mt-1 leading-snug">
+                            نظام تشغيل الأعمال
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                        ليس مجرد برنامج محاسبة، بل منصة متكاملة تدير نشاطك التجاري والمطاعم بالكامل عبر
+                        <strong class="text-white font-semibold">MarketSoft</strong> و
+                        <strong class="text-amberGold font-semibold">TakeAwaySoft</strong>:
+                        نقاط البيع، الحسابات، المخازن، الموظفين، الخزائن، والتجارة الإلكترونية في نظام واحد مترابط.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+                        <button
+                            type="button"
+                            onclick="openModal('projectModal')"
+                            class="h-11 sm:h-12 px-6 sm:px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-glow inline-flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                        >
+                            <span>احجز عرضاً تجريبياً</span>
+                            <span class="text-base leading-none">←</span>
+                        </button>
+
+                        <a
+                            href="#modules"
+                            class="h-11 sm:h-12 px-6 sm:px-7 rounded-lg bg-[#14120E]/90 hover:bg-charcoalHover border border-amberGold/55 text-amberGold font-heading font-bold text-sm inline-flex items-center justify-center transition-all"
+                        >
+                            شاهد الوحدات
+                        </a>
+                    </div>
+
+                    <div class="pt-1 max-w-xl">
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full px-4 sm:px-5 py-3.5 rounded-lg border border-dashed border-amberGold/45 hover:border-amberGold bg-[#0D0C0A]/80 hover:bg-charcoal/90 flex items-center justify-between gap-3 transition-all cursor-pointer group"
+                        >
+                            <span class="inline-flex items-center gap-2 text-amberGold font-semibold text-xs sm:text-sm">
+                                <svg class="w-4 h-4 shrink-0 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16.5v2.25A2.25 2.25 0 006.25 21h11.5A2.25 2.25 0 0020 18.75V16.5M12 3v12.75m0 0l-4.5-4.5M12 15.75l4.5-4.5" />
+                                </svg>
+                                <span>تحميل برنامج التثبيت (SmartSoft Inc Installer)</span>
+                            </span>
+                            <span class="font-mono text-[11px] sm:text-xs text-slate-400 shrink-0">
+                                Windows • RAR
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemetry Metrics Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-2">
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">وحدة</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white mb-1.5 sm:mb-2">12</div>
+                    <div class="text-xs text-slate-400">وحدة مترابطة</div>
+                </div>
+
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">طبقات</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-white mb-1.5 sm:mb-2">4</div>
+                    <div class="text-xs text-slate-400">طبقات في بنية واحدة</div>
+                </div>
+
+                <div class="stat-bracket-card px-5 sm:px-6 py-4 sm:py-5 rounded-sm">
+                    <div class="text-xs text-slate-400 font-medium mb-1.5 sm:mb-2">عميل</div>
+                    <div class="font-mono font-extrabold text-2xl sm:text-4xl text-amberGold mb-1.5 sm:mb-2">97+</div>
+                    <div class="text-xs text-slate-400">عميل يعمل على المنصة</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PAGE 2: SERVICES & 12 MODULES SHOWCASE -->
+    <main id="modules" class="relative bg-tech-grid pt-10 sm:pt-12 pb-16 sm:pb-20">
+        <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[680px] h-[260px] bg-amberGold/5 blur-[140px] rounded-full"></div>
+
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
+                <div>
+                    <div class="font-mono text-xs sm:text-[13px] text-amberGold tracking-wide mb-2" data-i18n="sec01Tag">
+                        // القسم 01 • الوحدات والخدمات
+                    </div>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-tight" data-i18n="sec01Title">
+                        وحدات تعمل معاً كنظام واحد
+                    </h2>
+                </div>
+
+                <div class="w-full md:w-72">
+                    <div class="relative">
+                        <input
+                            id="moduleSearchInput"
+                            type="text"
+                            oninput="filterModules(this.value)"
+                            placeholder="ابحث في الوحدات الـ 12..."
+                            class="w-full h-10 pr-9 pl-4 rounded-lg bg-charcoal border border-borderDark focus:border-amberGold/70 focus:outline-none text-xs sm:text-sm text-slate-200 placeholder-slate-500 transition-colors"
+                        >
+                        <svg class="w-4 h-4 text-slate-500 absolute right-3 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        </div>
+    </main>
+
+    <!-- PAGE 3: WORKFLOW -->
+    <section id="workflow" class="py-12 sm:py-16 border-t border-borderDark bg-[#090A0D]">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="font-mono text-xs text-amberGold mb-2">// القسم 02 • طريقة العمل</div>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-6 sm:mb-8">
+                كيف نطبق أنظمة SmartSoft في نشاطك بخطوات واضحة
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                    <div class="font-mono text-xs text-amberGold font-bold">01 • التحليل</div>
+                    <h3 class="font-heading font-bold text-lg text-white">دراسة النشاط والفروع</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تحديد احتياجات MarketSoft أو TakeAwaySoft وعدد الفروع ونقاط البيع والطابعات والخزائن.</p>
+                </div>
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                    <div class="font-mono text-xs text-amberGold font-bold">02 • التهيئة</div>
+                    <h3 class="font-heading font-bold text-lg text-white">إعداد الصلاحيات والأصناف</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تجهيز دليل الحسابات، المخازن، الطاولات، الطيارين، العروض، وصلاحيات المستخدمين والورديات.</p>
+                </div>
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                    <div class="font-mono text-xs text-amberGold font-bold">03 • الربط والتشغيل</div>
+                    <h3 class="font-heading font-bold text-lg text-white">تفعيل النسخ السحابي وProPay</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">ربط النسخ السحابي والتراخيص والتحديثات المركزية والمدفوعات المدمجة وتدريب فريق العمل.</p>
+                </div>
+                <div class="p-5 sm:p-6 rounded-xl bg-charcoal border border-borderDark space-y-2">
+                    <div class="font-mono text-xs text-amberGold font-bold">04 • المتابعة</div>
+                    <h3 class="font-heading font-bold text-lg text-white">دعم فني وتطوير مستمر</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">متابعة دورية وتحديثات مستمرة لضمان استقرار العمليات وتقارير الأرباح والأقساط والورديات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: PRODUCTS (MARKETSOFT & TAKEAWAYSOFT) -->
+    <section id="products" class="py-12 sm:py-16 border-t border-borderDark bg-obsidian">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+                <div>
+                    <div class="font-mono text-xs text-amberGold mb-2">// القسم 03 • منتجاتنا الرئيسية</div>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
+                        منظومة MarketSoft و TakeAwaySoft المتكاملة
+                    </h2>
+                </div>
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="h-11 px-5 sm:px-6 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-xs sm:text-sm shadow-gold-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
+                >
+                    <span>⬇ تحميل حزمة SmartSoft Installer</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                <div class="p-5 sm:p-7 rounded-2xl bg-charcoal border border-amberGold/40 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-xs text-amberGold font-bold">MARKETSOFT • الأنشطة التجارية</span>
+                        <span class="px-2.5 py-1 rounded bg-amberGold/10 text-amberGold text-xs font-bold">متاجر • فروع • مخازن</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">نظام MarketSoft</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        نظام متكامل لإدارة الأنشطة التجارية يغطي المبيعات والمشتريات والمخازن والحسابات وحسابات العملاء والأقساط والفروع والخزائن مع تكامل كامل مع باقي الوحدات الـ 12.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li>◆ فواتير البيع والشراء وحركة الأصناف والمخازن بين الفروع.</li>
+                        <li>◆ إدارة حسابات العملاء، جدول الأقساط والمتابعة المالية الدقيقة.</li>
+                        <li>◆ ربط مباشر بالخزائن، العروض والكوبونات، النسخ السحابي، وProPay.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full sm:w-auto h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs shadow-gold-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        >
+                            <span>⬇ تحميل SmartSoft Installer</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7 rounded-2xl bg-charcoal border border-borderDark hover:border-amberGold/40 space-y-4 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-xs text-amberGold font-bold">TAKEAWAYSOFT • المطاعم والكافيهات</span>
+                        <span class="px-2.5 py-1 rounded bg-amberGold/10 text-amberGold text-xs font-bold">طلبات • طاولات • طيارون</span>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white">نظام TakeAwaySoft</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        نظام متخصص لإدارة المطاعم والكافيهات ينظم الطلبات الخارجية، الطاولات، الطيارين، الطباعة الحرارية، والورديات بدقة وسرعة عالية.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                        <li>◆ إدارة الطلبات الخارجية (تيك أواي ودليفري) وتوزيع الطلبات على الطيارين.</li>
+                        <li>◆ متابعة الطاولات والطلبات والورديات وتقفيل الصندوق والخزائن.</li>
+                        <li>◆ طباعة حرارية سريعة وتكامل مع الصلاحيات والنسخ السحابي وProPay.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="w-full sm:w-auto h-10 px-5 rounded-lg bg-charcoalHover hover:bg-amberGold hover:text-obsidian border border-amberGold/50 text-amberGold font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        >
+                            <span>⬇ تحميل SmartSoft Installer</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5, 6, 7, 8: ABOUT, CLIENTS, SUPPORT & CONTACT -->
+    <section id="about" class="py-12 sm:py-16 border-t border-borderDark bg-[#090A0D]">
+        <div class="max-w-[1260px] mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="font-mono text-xs text-amberGold tracking-wide">
+                        // القسم 04 • تواصل معنا والدعم
+                    </div>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white leading-snug">
+                        SmartSoft للحلول البرمجية: أنظمة عملية لنجاح أعمالك منذ 2003
+                    </h2>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        تأسست <span class="text-white font-semibold">SmartSoft للحلول البرمجية</span> منذ عام <span class="text-amberGold font-semibold">2003</span> في <span class="text-slate-200 font-medium">الشئون - محافظة قنا - جمهورية مصر العربية</span>، وتقدم منظومة برمجية متكاملة تتصدرها أنظمة <span class="text-amberGold font-semibold">MarketSoft</span> لإدارة الأنشطة التجارية والمخازن والحسابات والعملاء والأقساط، و<span class="text-amberGold font-semibold">TakeAwaySoft</span> لإدارة المطاعم والكافيهات والطلبات والطاولات والطيارين والطباعة الحرارية والورديات.
+                    </p>
+
+                    <div class="p-4 rounded-xl bg-charcoal border border-borderDark space-y-1.5 text-xs text-slate-300">
+                        <div class="font-bold text-white">المقر الرئيسي: الشئون - محافظة قنا - جمهورية مصر العربية</div>
+                        <div class="font-mono text-amberGold">الإحداثيات الجغرافية: 26.1642° شمالاً ، 32.7267° شرقاً</div>
+                    </div>
+
+                    <div id="clients" class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-amberGold">2003</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">سنة التأسيس</div>
+                        </div>
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-white">12</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">وحدة مترابطة</div>
+                        </div>
+                        <div class="p-3 sm:p-4 rounded-xl bg-charcoal border border-borderDark">
+                            <div class="font-mono font-bold text-lg sm:text-xl text-amberGold">24/7</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 mt-1">دعم ومتابعة</div>
+                        </div>
+                    </div>
+
+                    <div id="support" class="p-4 rounded-xl bg-charcoal border border-borderDark flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot shrink-0"></span>
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-white truncate">الدعم الفني — SmartSoft Inc.</div>
+                                <div class="text-xs text-slate-400 truncate">الشئون - محافظة قنا - جمهورية مصر العربية • 26.1642° N, 32.7267° E</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs text-amberGold shrink-0">ONLINE</span>
+                    </div>
+                </div>
+
+                <div id="contact" class="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-charcoal border border-borderDark">
+                    <h3 class="font-heading font-bold text-xl text-white mb-5 sm:mb-6">تواصل مع SmartSoft للحلول البرمجية</h3>
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">الاسم الكامل</label>
+                                <input type="text" required placeholder="أحمد محمود" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">رقم الهاتف / واتساب</label>
+                                <input type="tel" required placeholder="01000000000" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white text-left" dir="ltr">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">اسم النشاط التجاري أو المطعم</label>
+                                <input type="text" required placeholder="اسم النشاط أو الفرع" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1.5">النظام المطلوب</label>
+                                <select class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-slate-200">
+                                    <option>MarketSoft (مبيعات، مشتريات، مخازن، حسابات، عملاء، أقساط)</option>
+                                    <option>TakeAwaySoft (مطاعم، كافيهات، طاولات، طيارون، طباعة، ورديات)</option>
+                                    <option>الربط الكامل مع الوحدات الـ 12 و ProPay</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">تفاصيل إضافية</label>
+                            <textarea rows="3" placeholder="اكتب تفاصيل الفروع، نقاط البيع، الطابعات، أو متطلباتك الخاصة..." class="w-full p-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                            <span id="contactFeedback" class="text-xs text-amberGold font-medium"></span>
+                            <button type="submit" class="w-full sm:w-auto h-11 px-7 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-sm shadow-gold-sm transition-all cursor-pointer">
+                                إرسال إلى SmartSoft
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALS -->
+    <div id="platformLauncherModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-lg rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amberGold status-dot shrink-0"></span>
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-white truncate">تشغيل منصة SmartSoft / MarketSoft</h3>
+                </div>
+                <button type="button" onclick="closeModal('platformLauncherModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    اختر بيئة التشغيل للوصول إلى وحدات <strong class="text-white">SmartSoft Core</strong> المرتبطة بـ <strong class="text-amberGold">MarketSoft</strong> و<strong class="text-amberGold">TakeAwaySoft</strong>:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-xl bg-obsidian border border-amberGold/40 space-y-1.5">
+                        <div class="font-mono text-xs text-amberGold font-bold">MARKETSOFT SUITE</div>
+                        <div class="text-sm font-bold text-white">نقاط البيع والمخازن والحسابات</div>
+                        <div class="text-xs text-slate-400">فواتير، عملاء، أقساط، فروع وخزائن</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-borderDark hover:border-amberGold/40 space-y-1.5 transition-colors">
+                        <div class="font-mono text-xs text-amberGold font-bold">TAKEAWAYSOFT POS</div>
+                        <div class="text-sm font-bold text-white">إدارة المطاعم والكافيهات</div>
+                        <div class="text-xs text-slate-400">طاولات، طيارون، طباعة حرارية وورديات</div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 text-xs text-slate-400 font-mono">
+                    <span>EST. 2003 • QENA, EGYPT</span>
+                    <a
+                        href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                        download="SmartSoft Inc Installer.rar"
+                        class="h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs inline-flex items-center justify-center cursor-pointer"
+                    >
+                        ⬇ تحميل SmartSoft Installer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="installerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">تحميل برنامج التثبيت — SmartSoft Installer</h3>
+                <button type="button" onclick="closeModal('installerModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+                <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-2 text-xs">
+                    <div class="flex justify-between gap-2 text-slate-300">
+                        <span>اسم الملف:</span>
+                        <span class="font-mono font-bold text-amberGold break-all">SmartSoft Inc Installer.rar</span>
+                    </div>
+                    <div class="flex justify-between gap-2 text-slate-300">
+                        <span>الناشر:</span>
+                        <span class="font-semibold text-white">SmartSoft Inc. (منذ 2003)</span>
+                    </div>
+                    <div class="flex justify-between gap-2 text-slate-300">
+                        <span>التوافق:</span>
+                        <span class="font-mono text-slate-200">Windows 10 / 11</span>
+                    </div>
+                </div>
+
+                <div id="installerFeedback" class="text-xs text-amberGold font-medium leading-relaxed">جاهز للتحميل المباشر من مستودع SmartSoft-Site.</div>
+
+                <a
+                    href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                    download="SmartSoft Inc Installer.rar"
+                    class="w-full h-11 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-extrabold text-sm shadow-gold-sm inline-flex items-center justify-center transition-all cursor-pointer"
+                >
+                    ⬇ تحميل SmartSoft Installer الآن
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="moduleDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-xl rounded-2xl bg-charcoal border border-amberGold/50 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span id="modalModuleCode" class="px-2.5 py-1 rounded bg-amberGold/10 border border-amberGold/30 text-amberGold font-mono text-xs font-bold shrink-0"></span>
+                    <h3 id="modalModuleTitle" class="font-heading font-bold text-base sm:text-lg text-white truncate"></h3>
+                </div>
+                <button type="button" onclick="closeModal('moduleDetailModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark hover:border-amberGold text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-5">
+                <p id="modalModuleDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+                <div class="p-4 rounded-xl bg-obsidian border border-borderDark space-y-3">
+                    <div class="text-xs font-mono text-amberGold font-semibold">// الخصائص التقنية والتكامل</div>
+                    <ul id="modalModuleFeatures" class="space-y-2 text-xs sm:text-sm text-slate-300"></ul>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                    <span class="text-xs text-slate-400 font-mono">SMARTSOFT_INC // EST_2003</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="closeModal('moduleDetailModal')" class="flex-1 sm:flex-initial h-10 px-4 rounded-lg border border-borderDark text-xs text-slate-300 hover:text-white cursor-pointer">إغلاق</button>
+                        <a
+                            href="https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar"
+                            download="SmartSoft Inc Installer.rar"
+                            class="flex-1 sm:flex-initial h-10 px-5 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-xs inline-flex items-center justify-center cursor-pointer"
+                        >
+                            تحميل البرنامج
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-borderDark shadow-2xl overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">تسجيل الدخول إلى SmartSoft Inc.</h3>
+                <button type="button" onclick="closeModal('loginModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="p-4 sm:p-6 space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">البريد الإلكتروني أو اسم المستخدم</label>
+                    <input type="text" required placeholder="admin@smartsoft.com" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white text-left" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">كلمة المرور</label>
+                    <input type="password" required placeholder="••••••••" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white text-left" dir="ltr">
+                </div>
+                <div id="loginFeedback" class="text-xs text-amberGold"></div>
+                <button type="submit" class="w-full h-11 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-sm shadow-gold-sm transition-all cursor-pointer">
+                    دخول للنظام
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberGold/40 shadow-gold-glow overflow-hidden my-auto">
+            <div class="px-4 sm:px-6 py-4 bg-obsidian border-b border-borderDark flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-white">ابدأ مشروعك مع SmartSoft للحلول البرمجية</h3>
+                <button type="button" onclick="closeModal('projectModal')" class="w-8 h-8 rounded-lg bg-charcoal border border-borderDark text-slate-400 hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+            </div>
+            <form onsubmit="handleProjectSubmit(event)" class="p-4 sm:p-6 space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">الاسم</label>
+                    <input type="text" required placeholder="الاسم الكريم" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">رقم الجوال</label>
+                    <input type="tel" required placeholder="+20 100 000 0000" class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-white text-left" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">البرنامج المطلوب</label>
+                    <select class="w-full h-11 px-4 rounded-lg bg-obsidian border border-borderDark focus:border-amberGold focus:outline-none text-sm text-slate-200">
+                        <option>MarketSoft (مبيعات، مشتريات، مخازن، حسابات، عملاء، أقساط)</option>
+                        <option>TakeAwaySoft (مطاعم، كافيهات، طاولات، طيارون، طباعة، ورديات)</option>
+                        <option>الجمع بين MarketSoft و TakeAwaySoft للفروع المتعددة</option>
+                    </select>
+                </div>
+                <div id="projectFeedback" class="text-xs text-amberGold"></div>
+                <button type="submit" class="w-full h-11 rounded-lg bg-amberGold hover:bg-amberBright text-obsidian font-heading font-bold text-sm shadow-gold-sm transition-all cursor-pointer">
+                    تأكيد طلب البدء
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const SMARTSOFT_INSTALLER_URL = "https://github.com/ahmed204079/SmartSoft-Site/raw/main/SmartSoft%20Inc%20Installer.rar";
+
+        const modulesData = [
+            {
+                id: 1,
+                code: "وحدة-01",
+                title: "نقاط البيع",
+                desc: "بيع سريع وفواتير فورية مرتبطة بالمخزون والخزينة.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>`,
+                features: [
+                    "في MarketSoft: إصدار فواتير البيع السريع وربطها بالعملاء والأقساط والمخزون والخزينة لحظياً.",
+                    "في TakeAwaySoft: إدارة الطلبات الخارجية، الطاولات، وتوزيع الطلبات على الطيارين بوضوح.",
+                    "طباعة حرارية سريعة ودعم متابعة الورديات وإغلاق الصندوق بدقة."
+                ]
+            },
+            {
+                id: 2,
+                code: "وحدة-02",
+                title: "الحسابات وتخطيط الموارد",
+                desc: "فواتير البيع والشراء والقيود والتقارير المالية.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`,
+                features: [
+                    "توليد القيود المحاسبية تلقائياً لفواتير المبيعات والمشتريات في MarketSoft.",
+                    "متابعة حسابات العملاء، الموردين، وجدولة الأقساط وتحصيلاتها وتقارير الأرباح.",
+                    "تقارير مالية وورديات واضحة تدعم اتخاذ القرار في MarketSoft وTakeAwaySoft."
+                ]
+            },
+            {
+                id: 3,
+                code: "وحدة-03",
+                title: "المخازن والفروع",
+                desc: "أرصدة لحظية وحركة الأصناف بين الفروع.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>`,
+                features: [
+                    "مراقبة الأرصدة اللحظية وحركة الأصناف والتحويلات بين الفروع والمخازن في MarketSoft.",
+                    "متابعة خامات ومستلزمات التشغيل في TakeAwaySoft لتجنب نفاد الأصناف أثناء الورديات.",
+                    "جرد دقيق وتقارير حركة الأصناف لكل فرع أو مخزن."
+                ]
+            },
+            {
+                id: 4,
+                code: "وحدة-04",
+                title: "الموظفون والرواتب",
+                desc: "الرواتب والسلف والحضور والانصراف.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>`,
+                features: [
+                    "تنظيم ورديات الكاشير، الطيارين، وطاقم العمل في TakeAwaySoft وMarketSoft.",
+                    "تسجيل الحضور والانصراف والسلف والخصومات والرواتب الشهرية.",
+                    "ربط مباشر بمصروفات الرواتب ضمن التقارير المالية للنظام."
+                ]
+            },
+            {
+                id: 5,
+                code: "وحدة-05",
+                title: "الصلاحيات",
+                desc: "ربط كل موظف بالفرع والمستخدم وتحديد صلاحياته.",
+                activeDefault: true,
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>`,
+                features: [
+                    "تحديد صلاحيات كل مستخدم على مستوى الفرع، الوردية، أو الشاشة داخل MarketSoft وTakeAwaySoft.",
+                    "التحكم في صلاحيات المرتجعات، الخصومات، تعديل الأقساط، أو إلغاء الطلبات.",
+                    "حماية البيانات المالية والإدارية عبر أدوار واضحة لكل موظف."
+                ]
+            },
+            {
+                id: 6,
+                code: "وحدة-06",
+                title: "الخزائن",
+                desc: "نقدية وبنكية ومحافظ إلكترونية وبطاقات وعهد موظفين.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>`,
+                features: [
+                    "متابعة النقدية، الحسابات البنكية، المحافظ الإلكترونية، والبطاقات في MarketSoft وTakeAwaySoft.",
+                    "تتبع عهد الطيارين والموظفين وتصفية تحصيلات الطلبات الخارجية والأقساط.",
+                    "مراجعة أرصدة الخزائن والورديات بدقة عالية دون فجوات مالية."
+                ]
+            },
+            {
+                id: 7,
+                code: "وحدة-07",
+                title: "التجارة الإلكترونية",
+                desc: "متجر وطلبات أونلاين مرتبطة بمخزونك.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>`,
+                features: [
+                    "ربط منتجات وأسعار ومخزون MarketSoft بالطلبات الإلكترونية مباشرة.",
+                    "استقبال طلبات الأونلاين وتوجيهها للفروع أو الطيارين في TakeAwaySoft.",
+                    "تحديث حالة الطلبات والفواتير تلقائياً داخل النظام."
+                ]
+            },
+            {
+                id: 8,
+                code: "وحدة-08",
+                title: "العروض والكوبونات",
+                desc: "عروض وخصومات وكوبونات بقواعد مرنة.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>`,
+                features: [
+                    "تفعيل العروض الترويجية، الخصومات، وكوبونات الخصم المرنة على فواتير MarketSoft.",
+                    "إطلاق عروض الوجبات والطلبات الخارجية والطاولات في TakeAwaySoft بسهولة.",
+                    "قياس أثر العروض والكوبونات على حجم المبيعات والتقارير."
+                ]
+            },
+            {
+                id: 9,
+                code: "وحدة-09",
+                title: "الإشعارات الداخلية",
+                desc: "طلبات جديدة، انخفاض المخزون، وطلبات الموافقة.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>`,
+                features: [
+                    "تنبيهات فورية عند انخفاض المخزون، استحقاق الأقساط، أو ورود طلبات جديدة.",
+                    "إشعارات متابعة طلبات الطاولات والطلبات الخارجية وحركة الطيارين في TakeAwaySoft.",
+                    "سير عمل سريع للموافقات الإدارية والمالية داخل المنظومة."
+                ]
+            },
+            {
+                id: 10,
+                code: "وحدة-10",
+                title: "النسخ السحابي",
+                desc: "نسخ احتياطي تلقائي بالباقات الأساسية والذهبية والبلاتينية.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>`,
+                features: [
+                    "حفظ تلقائي مشفر لبيانات MarketSoft وTakeAwaySoft ضمن باقات مرنة (أساسية، ذهبية، بلاتينية).",
+                    "حماية سجلات الفواتير، العملاء، الأقساط، والورديات من الفقدان.",
+                    "استعادة سريعة وموثوقة للبيانات عند الحاجة."
+                ]
+            },
+            {
+                id: 11,
+                code: "وحدة-11",
+                title: "ProPay",
+                desc: "منصة مدفوعات مدمجة داخل النظام.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>`,
+                features: [
+                    "تسوية المدفوعات الإلكترونية والبطاقات والمحافظ مباشرة داخل فواتير MarketSoft وTakeAwaySoft.",
+                    "ربط سلس مع تحصيلات العملاء والأقساط والطلبات الخارجية.",
+                    "تقارير مدفوعات موحدة وسهلة المطابقة مع الخزائن."
+                ]
+            },
+            {
+                id: 12,
+                code: "وحدة-12",
+                title: "التراخيص والتحديثات",
+                desc: "تراخيص وتحديثات مركزية تصل لكل الأجهزة.",
+                icon: `<svg class="w-5 h-5 text-amberGold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`,
+                features: [
+                    "إدارة مركزية لتراخيص أجهزة الكاشير والفروع في MarketSoft وTakeAwaySoft.",
+                    "توزيع التحديثات البرمجية والتحسينات الأمنية لكافة الأجهزة دون تعطيل العمل.",
+                    "متابعة حالة النسخ والترخيص بشكل فوري ومنظم."
+                ]
+            }
+        ];
+
+        function renderModules(list = modulesData) {
+            const grid = document.getElementById('modulesGrid');
+            if (!grid) return;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center rounded-xl bg-charcoal border border-borderDark text-slate-400 text-sm">
+                        لا توجد وحدات مطابقة لبحثك الحالي.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(mod => `
+                <article
+                    onclick="openModuleModal(${mod.id})"
+                    class="module-card ${mod.activeDefault ? 'is-active' : ''} rounded-xl p-5 sm:p-6 cursor-pointer flex flex-col justify-between min-h-[180px] sm:min-h-[196px] select-none"
+                >
+                    <div class="flex items-start justify-between gap-4 mb-5 sm:mb-6">
+                        <span class="font-mono text-xs text-slate-400 font-medium tracking-tight">${mod.code}</span>
+                        <div class="icon-box w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+                            ${mod.icon}
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <h3 class="font-heading font-bold text-lg sm:text-[19px] text-white mb-1.5 sm:mb-2 leading-snug">
+                            ${mod.title}
+                        </h3>
+                        <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed line-clamp-2">
+                            ${mod.desc}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterModules(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderModules(modulesData);
+                return;
+            }
+            const filtered = modulesData.filter(m =>
+                m.title.toLowerCase().includes(q) ||
+                m.desc.toLowerCase().includes(q) ||
+                m.code.toLowerCase().includes(q)
+            );
+            renderModules(filtered);
+        }
+
+        function openModuleModal(id) {
+            const mod = modulesData.find(m => m.id === id);
+            if (!mod) return;
+
+            document.getElementById('modalModuleCode').textContent = mod.code;
+            document.getElementById('modalModuleTitle').textContent = mod.title;
+            document.getElementById('modalModuleDesc').textContent = mod.desc;
+            document.getElementById('modalModuleFeatures').innerHTML = mod.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <span class="text-amberGold font-bold mt-0.5">◆</span>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            openModal('moduleDetailModal');
+        }
+
+        function openModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['moduleDetailModal', 'loginModal', 'projectModal', 'platformLauncherModal', 'installerModal'].forEach(closeModal);
+            }
+        });
+
+        document.querySelectorAll('#moduleDetailModal, #loginModal, #projectModal, #platformLauncherModal, #installerModal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        function highlightOrbitalNode(btn) {
+            document.querySelectorAll('.orbital-node').forEach(el => el.classList.remove('active-node', 'text-white'));
+            btn.classList.add('active-node', 'text-white');
+        }
+
+        const emblemPartsInfo = {
+            ribbon: {
+                code: "PART: RIBBON-CORE",
+                tag: "SMARTSOFT CORE • النظام المتكامل",
+                title: "حرف S — تشغيل MarketSoft و TakeAwaySoft",
+                desc: "يربط بين إدارة الأنشطة التجارية والمخازن والحسابات والأقساط في MarketSoft وإدارة المطاعم والطاولات والطيارين والورديات في TakeAwaySoft.",
+                linkedIds: [1, 3, 6]
+            },
+            bars: {
+                code: "PART: ANALYTICS-BARS",
+                tag: "ANALYTICS & FINANCE • الحسابات والتقارير",
+                title: "الأعمدة التحليلية — الأرباح والورديات والمدفوعات",
+                desc: "متابعة لحظية للفواتير، القيود المحاسبية، الأقساط، الخزائن، إغلاق الورديات، ومنصة المدفوعات المدمجة ProPay.",
+                linkedIds: [2, 6, 11]
+            },
+            hub: {
+                code: "PART: NETWORK-HUB",
+                tag: "MULTI-BRANCH NETWORK • الفروع والصلاحيات",
+                title: "شبكة العقد — الفروع والمخازن والطيارون",
+                desc: "توصيل الفروع والمخازن ونقاط البيع والطاولات والطيارين مع صلاحيات دقيقة لكل مستخدم وفرع داخل نظام واحد.",
+                linkedIds: [3, 4, 5]
+            },
+            pixels: {
+                code: "PART: CLOUD-PIXELS",
+                tag: "CLOUD & UPDATES • النسخ السحابي والتحديثات",
+                title: "المربعات الرقمية — النسخ السحابي والتحديثات المركزية",
+                desc: "نسخ احتياطي تلقائي بالباقات الأساسية والذهبية والبلاتينية مع تراخيص وتحديثات مركزية تصل لكل الأجهزة.",
+                linkedIds: [9, 10, 12]
+            }
+        };
+
+        const emblemOrder = ['ribbon', 'bars', 'hub', 'pixels'];
+        let currentEmblemKey = 'ribbon';
+
+        function selectEmblemPart(key) {
+            if (!emblemPartsInfo[key]) return;
+            currentEmblemKey = key;
+
+            const info = emblemPartsInfo[key];
+            const codeEl = document.getElementById('ssSelectedCode');
+            const tagEl = document.getElementById('ssEmblemTag');
+            const titleEl = document.getElementById('ssEmblemTitle');
+            const descEl = document.getElementById('ssEmblemDesc');
+            const chipsEl = document.getElementById('ssLinkedChips');
+
+            if (codeEl) codeEl.textContent = info.code;
+            if (tagEl) tagEl.textContent = info.tag;
+            if (titleEl) titleEl.textContent = info.title;
+            if (descEl) descEl.textContent = info.desc;
+
+            if (chipsEl && Array.isArray(info.linkedIds)) {
+                chipsEl.innerHTML = info.linkedIds.map(id => {
+                    const mod = modulesData.find(m => m.id === id);
+                    if (!mod) return '';
+                    return `<button type="button" onclick="openModuleModal(${mod.id})" class="px-2.5 py-1 rounded-md bg-charcoal hover:bg-amberGold/20 border border-borderDark text-[11px] font-bold text-slate-200 cursor-pointer transition-colors">${mod.title}</button>`;
+                }).join('');
+            }
+
+            emblemOrder.forEach(k => {
+                const svgGroup = document.getElementById(`ss-part-${k}`);
+                if (svgGroup) svgGroup.classList.toggle('is-selected', k === key);
+
+                const pill = document.querySelector(`[data-emblem-btn="${k}"]`);
+                if (pill) {
+                    pill.className = k === key
+                        ? 'px-3 py-1.5 rounded-lg bg-amberGold text-obsidian text-xs font-extrabold cursor-pointer text-center'
+                        : 'px-3 py-1.5 rounded-lg bg-charcoal border border-borderDark text-slate-300 text-xs font-bold cursor-pointer text-center';
+                }
+            });
+        }
+
+        function pulseSmartsoftNetwork() {
+            const stateEl = document.getElementById('ssNetworkState');
+            const metricEl = document.getElementById('ssPulseMetric');
+            if (stateEl) stateEl.textContent = 'SYNCING ALL 12 MODULES...';
+            if (metricEl) metricEl.textContent = 'PING: 8ms • MARKETSOFT & TAKEAWAYSOFT ACTIVE';
+            setTimeout(() => {
+                if (stateEl) stateEl.textContent = 'CONNECTED • 12 MODULES';
+                if (metricEl) metricEl.textContent = 'LATENCY: 11ms • SYNC VERIFIED';
+            }, 900);
+        }
+
+        function cycleEmblemPart() {
+            const idx = emblemOrder.indexOf(currentEmblemKey);
+            const nextKey = emblemOrder[(idx + 1) % emblemOrder.length];
+            selectEmblemPart(nextKey);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('contactFeedback');
+            feedback.textContent = "تم استلام رسالتك بنجاح بواسطة SmartSoft Inc. — سنتواصل معك قريباً.";
+            e.target.reset();
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('loginFeedback');
+            feedback.textContent = "جاري التحقق من بيانات الدخول إلى SmartSoft Inc...";
+            setTimeout(() => {
+                feedback.textContent = "تم التحقق — مرحباً بك في منظومة SmartSoft للحلول البرمجية.";
+            }, 600);
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('projectFeedback');
+            feedback.textContent = "تم تسجيل طلب بدء المشروع بنجاح لدى SmartSoft للحلول البرمجية.";
+            setTimeout(() => {
+                e.target.reset();
+            }, 500);
+        }
+
+        let isEnglish = false;
+        const translations = {
+            en: {
+                founded: "Est. since 2003",
+                location: "Location 26.1642° N • 32.7267° E • El-Shouon, Qena, Egypt",
+                sysStatus: "System Online",
+                navHome: "Home",
+                navServices: "Services",
+                navWorkflow: "Workflow",
+                navProducts: "Products",
+                navAbout: "About",
+                navClients: "Clients",
+                navSupport: "Support",
+                navContact: "Contact",
+                btnLogin: "Login",
+                btnStart: "Start Project",
+                sec01Tag: "// SECTION 01 • MODULES & SERVICES",
+                sec01Title: "Modules Working Together as One System"
+            },
+            ar: {
+                founded: "تأسست منذ 2003",
+                location: "الموقع 26.1642° شمالاً • 32.7267° شرقاً • الشئون - محافظة قنا - جمهورية مصر العربية",
+                sysStatus: "النظام متصل",
+                navHome: "الرئيسية",
+                navServices: "خدماتنا",
+                navWorkflow: "طريقة العمل",
+                navProducts: "منتجاتنا",
+                navAbout: "من نحن",
+                navClients: "عملاؤنا",
+                navSupport: "الدعم الفني",
+                navContact: "تواصل معنا",
+                btnLogin: "دخول",
+                btnStart: "ابدأ مشروعك",
+                sec01Tag: "// القسم 01 • الوحدات والخدمات",
+                sec01Title: "وحدات تعمل معاً كنظام واحد"
+            }
+        };
+
+        function toggleLanguage() {
+            isEnglish = !isEnglish;
+            const html = document.documentElement;
+            const btn = document.getElementById('langToggleBtn');
+
+            if (isEnglish) {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                btn.textContent = 'AR';
+                applyTranslations('en');
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                btn.textContent = 'EN';
+                applyTranslations('ar');
+            }
+        }
+
+        function applyTranslations(lang) {
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderModules(modulesData);
+            selectEmblemPart('ribbon');
+        });
+    </script>
+</body>
+</html>
